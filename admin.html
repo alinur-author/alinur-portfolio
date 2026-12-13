@@ -159,11 +159,21 @@ async function publishToGitHub(){
     toast('Publishing to website...');
     const data={works,brands,books};
     const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1))));
-    const head={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'};
-    const cur=await fetch(`https://api.github.com/repos/${GH_REPO}/contents/data.json`,{headers:head});
-    const sha=cur.ok?(await cur.json()).sha:undefined;
-    const res=await fetch(`https://api.github.com/repos/${GH_REPO}/contents/data.json`,{method:'PUT',headers:head,
-      body:JSON.stringify({message:'Update content from CMS',content,sha})});
+    const head={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
+    const api=`https://api.github.com/repos/${GH_REPO}`;
+    const ref=await (await fetch(`${api}/git/ref/heads/main`,{headers:head})).json();
+    const parent=ref.object.sha;
+    const commit=await (await fetch(`${api}/git/commits/${parent}`,{headers:head})).json();
+    const blobRes=await fetch(`${api}/git/blobs`,{method:'POST',headers:head,body:JSON.stringify({content,encoding:'base64'})});
+    if(!blobRes.ok)throw new Error(blobRes.status);
+    const blob=await blobRes.json();
+    const treeRes=await fetch(`${api}/git/trees`,{method:'POST',headers:head,body:JSON.stringify({base_tree:commit.tree.sha,tree:[{path:'data.json',mode:'100644',type:'blob',sha:blob.sha}]})});
+    if(!treeRes.ok)throw new Error(treeRes.status);
+    const tree=await treeRes.json();
+    const commitRes=await fetch(`${api}/git/commits`,{method:'POST',headers:head,body:JSON.stringify({message:'Update content from CMS',tree:tree.sha,parents:[parent]})});
+    if(!commitRes.ok)throw new Error(commitRes.status);
+    const newCommit=await commitRes.json();
+    const res=await fetch(`${api}/git/refs/heads/main`,{method:'PATCH',headers:head,body:JSON.stringify({sha:newCommit.sha})});
     if(!res.ok)throw new Error(res.status);
     toast('Published live for everyone');
   }catch(e){toast('Publish failed, check GitHub connection');}
