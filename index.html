@@ -236,14 +236,14 @@ const DEFAULT_WORKS = [
 ];
 const BRANDS = ["AKS Steel","Tapmad","SKYtech","Marketorr","Alibaba.com","AUTO MANIA","Africa Bangladesh","Elite Communication","CODEZZI","skysource","M.A. AWAL MODEL SCHOOL","UNICERT","ADIRA'S FASHION","TECH SHIELD","SkyTech Global"];
 let works = DEFAULT_WORKS.slice();
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   if(d.works&&d.works.length)works=d.works;
   if(d.brands&&d.brands.length)window.__cmsBrands=d.brands;
   render();
 }).catch(()=>{});
 let currentFilter='all', currentBrand='all';
 function renderBrands(){
-  const brands=[...new Set(works.map(w=>w.brand))];
+  const brands=[...new Set([...(window.__cmsBrands||[]).map(b=>b.name),...works.map(w=>w.brand)])];
   document.getElementById('brandSelect').innerHTML='<option value="all">Brands: All Brands</option>'+brands.map(b=>`<option value="${b}" ${currentBrand===b?'selected':''}>${b}</option>`).join('');
 }
 function render(){
