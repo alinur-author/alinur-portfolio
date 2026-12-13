@@ -142,14 +142,6 @@ select,input[type=text],textarea{width:100%;background:#000;color:#fff;border:1p
   </div>
 </div>
 </div>
-<div class="panel" style="margin-top:28px">
-  <h2>Publish <span>Connection</span></h2>
-  <p class="note">Connect GitHub once, then every publish goes live for all visitors automatically. The token stays only in this browser.</p>
-  <label>GitHub Token</label>
-  <input type="password" id="ghToken" placeholder="Paste token here" style="width:100%;background:#000;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-family:inherit;font-size:15px">
-  <button class="btn" onclick="connectGitHub()">Connect &amp; Publish <span class="arr">↗</span></button>
-  <p class="note" id="ghStatus"></p>
-</div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -170,7 +162,7 @@ function save(){localStorage.setItem('alinur_brands',JSON.stringify(brands));loc
 const GH_REPO='alinur-author/alinur-portfolio';
 async function publishToGitHub(){
   const token=localStorage.getItem('alinur_gh_token');
-  if(!token){toast('Saved here. Connect GitHub below to publish for everyone');return;}
+  if(!token){toast('Saved');return;}
   try{
     toast('Publishing to website...');
     const data={works,brands,books};
@@ -261,7 +253,7 @@ render();
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   if(d.works)works=d.works; if(d.brands)brands=d.brands; if(d.books)books=d.books; render();
 }).catch(()=>{});
-if(localStorage.getItem('alinur_gh_token'))document.getElementById('ghStatus').textContent='GitHub connected. Publishing is automatic.';
+
 </script>
 </body>
 </html>
