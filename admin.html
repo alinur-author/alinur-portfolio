@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMS — Alinur Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--card:#14141d;--line:rgba(197,157,255,.35);--violet:#c59dff;--grad:linear-gradient(135deg,#a855f7,#ec4899)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:'Source Sans 3',system-ui,sans-serif;padding:32px 20px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:30px;text-transform:uppercase}
+h1 span{color:var(--violet)}
+h2{font-size:20px;margin-bottom:6px}
+p{color:#b9b9c6;margin:8px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:20px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0f0f16;color:#fff;font-size:15px;font-family:inherit}
+button{padding:11px 20px;border-radius:999px;border:none;background:var(--grad);color:#fff;font-weight:700;cursor:pointer;margin-top:14px}
+button.ghost{background:transparent;border:1px solid var(--line)}
+button.small{padding:6px 12px;font-size:13px;margin:2px}
+button.danger{background:#b91c1c}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.item b{display:block}
+.item small{color:#b9b9c6}
+.item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+a{color:var(--violet)}
+.preview{margin-top:10px;max-width:220px;border-radius:12px;border:1px solid var(--line)}
+.hint{font-size:13px;color:#b9b9c6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Portfolio <span>CMS</span></h1>
+  <p>Add a work with its image, choose exactly which section it belongs to, and it appears there automatically. The newest work always goes first. To delete anything, press its Delete button. <a href="index.html">← Back to the site</a></p>
+
+  <div class="card">
+    <h2>Add a new work</h2>
+    <label>1. Upload the image (Facebook post size works best)</label>
+    <input type="file" id="imgFile" accept="image/*" onchange="onFile(event)">
+    <img id="preview" class="preview" style="display:none">
+    <p class="hint">Sizes the site uses: portrait post 4:5 (1080×1350), landscape video 16:9 (1920×1080), reel 9:16 (1080×1920), page screenshot 16:10. The site crops automatically to fit, nothing gets stretched. Keep each image under 1 MB if you can, so the site stays fast.</p>
+    <label>2. Which section does it belong to?</label>
+    <select id="kind">
+      <option value="static">Portfolio — Static poster (4:5 portrait)</option>
+      <option value="motion">Portfolio — Motion video (16:9 landscape)</option>
+      <option value="reel">Portfolio — Reel / script (9:16 vertical)</option>
+      <option value="social">Social Media Management — managed page (16:10)</option>
+      <option value="brand">Brands — new brand logo</option>
+    </select>
+    <label>3. Select the brand — the work goes under that brand automatically</label>
+    <select id="brandSelect" onchange="onBrandSelect()"></select>
+    <input id="brand" placeholder="New brand name" style="display:none;margin-top:8px">
+    <label>4. Title / headline of the work</label><input id="title" placeholder="e.g. Elite ride with an invisible shield">
+    <label>5. Type (shown under the card)</label><input id="type" placeholder="e.g. Static poster">
+    <button onclick="addWork()">Add work — it goes first</button>
+  </div>
+
+  <div class="card">
+    <h2>Your works — newest first</h2>
+    <p class="hint">↑ ↓ moves a work up or down. Delete removes it from the site completely. After deleting, it is gone, so export a backup first if you might want it back.</p>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Backup — so you never lose anything</h2>
+    <div class="row">
+      <button onclick="exportJSON()">Export backup (JSON)</button>
+      <button class="ghost" onclick="document.getElementById('file').click()">Import backup</button>
+      <button class="ghost" onclick="if(confirm('Reset all works to the original list?')){localStorage.removeItem('alinur_works');location.reload()}">Reset to original</button>
+    </div>
+    <input type="file" id="file" accept=".json" style="display:none" onchange="importJSON(event)">
+    <p style="margin-top:14px">How this connects to the live site: this panel saves in your browser for preview. On the live Cloudflare + GitHub site, the same kind of panel (Decap CMS at /admin) saves straight into GitHub, and Cloudflare rebuilds the site by itself within a minute. You will not need to send anything to me, and you will not need to re-upload anything to Cloudflare. You add the image, it goes live by itself.</p>
+  </div>
+</div>
+
+<script>
+const KEY='alinur_works';
+let works = (function(){ try{const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return []; })();
+let pendingImg = '';
+const KNOWN_BRANDS = ["Alibaba.com","Alibaba.com / SKYtech","SKYtech","Marketorr","AKS","Auto Mania","Africa Bangladesh","Africa Bangladesh Business Forum","Tapmad","Elite Communication","CODEZZI","skysource","UNICERT","Adira's Fashion","Tech Shield"];
+function brandOptions(){
+  const fromWorks = works.map(w=>w.brand);
+  const all = [...new Set([...KNOWN_BRANDS, ...fromWorks])];
+  document.getElementById('brandSelect').innerHTML =
+    all.map(b=>`<option value="${b}">${b}</option>`).join('') +
+    `<option value="__new__">+ Add a new brand…</option>`;
+}
+function onBrandSelect(){
+  const v = document.getElementById('brandSelect').value;
+  document.getElementById('brand').style.display = v==='__new__' ? 'block' : 'none';
+}
+function chosenBrand(){
+  const v = document.getElementById('brandSelect').value;
+  return v==='__new__' ? document.getElementById('brand').value.trim() : v;
+}
+function onFile(e){
+  const f=e.target.files[0]; if(!f) return;
+  if(f.size > 2*1024*1024){ alert('This image is over 2 MB. Please compress it first (under 1 MB is best) so the site stays fast.'); }
+  const r=new FileReader();
+  r.onload=()=>{ pendingImg=r.result; const p=document.getElementById('preview'); p.src=pendingImg; p.style.display='block'; };
+  r.readAsDataURL(f);
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(works)); render(); }
+function render(){
+  document.getElementById('list').innerHTML = works.map((w,i)=>
+    `<div class="item">${w.img?`<img src="${w.img}">`:''}<div style="flex:1"><b>${w.title}</b><small>${w.brand} · ${w.type||w.kind} · ${w.kind==='brand'?'Brands section':'Portfolio'}</small></div><div><button class="small" onclick="move(${i},-1)">↑</button><button class="small" onclick="move(${i},1)">↓</button><button class="small danger" onclick="del(${i})">Delete</button></div></div>`
+  ).join('') || '<p>No works saved in this browser yet. Add your first one above, or import a backup.</p>';
+}
+function addWork(){
+  const brand=chosenBrand(), title=document.getElementById('title').value.trim();
+  if(!brand||!title){ alert('Please fill in the brand name and the title.'); return; }
+  const kind=document.getElementById('kind').value;
+  works.unshift({brand, kind, type:document.getElementById('type').value.trim()||kind, title, tag:kind, img:pendingImg});
+  ['brand','title','type'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('imgFile').value=''; pendingImg='';
+  document.getElementById('preview').style.display='none';
+  save(); brandOptions(); alert('Added under ' + brand + '. It is now the first work on the site.');
+}
+function move(i,d){ const j=i+d; if(j<0||j>=works.length) return; [works[i],works[j]]=[works[j],works[i]]; save(); }
+function del(i){ if(confirm('Delete "'+works[i].title+'"? This removes it from the site.')){ works.splice(i,1); save(); } }
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(works,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='alinur-portfolio-works.json'; a.click();
+}
+function importJSON(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ try{ works=JSON.parse(r.result); save(); }catch(err){ alert('That file could not be read.'); } }; r.readAsText(f);
+}
+brandOptions();
+render();
+</script>
+</body>
+</html>
