@@ -3,133 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CMS — Alinur Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<title>CMS — Md. Alinur Islam Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0f;--card:#14141d;--line:rgba(197,157,255,.35);--violet:#c59dff;--grad:linear-gradient(135deg,#a855f7,#ec4899)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:#fff;font-family:'Source Sans 3',system-ui,sans-serif;padding:32px 20px;line-height:1.5}
-.wrap{max-width:860px;margin:0 auto}
-h1{font-size:30px;text-transform:uppercase}
-h1 span{color:var(--violet)}
-h2{font-size:20px;margin-bottom:6px}
-p{color:#b9b9c6;margin:8px 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:20px}
-label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0f0f16;color:#fff;font-size:15px;font-family:inherit}
-button{padding:11px 20px;border-radius:999px;border:none;background:var(--grad);color:#fff;font-weight:700;cursor:pointer;margin-top:14px}
-button.ghost{background:transparent;border:1px solid var(--line)}
-button.small{padding:6px 12px;font-size:13px;margin:2px}
-button.danger{background:#b91c1c}
-.item{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
-.item b{display:block}
-.item small{color:#b9b9c6}
-.item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-a{color:var(--violet)}
-.preview{margin-top:10px;max-width:220px;border-radius:12px;border:1px solid var(--line)}
-.hint{font-size:13px;color:#b9b9c6}
+:root{--lav:#c4a1ff;--violet:#9333ea;--deep:#6d28d9;--line:rgba(196,161,255,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:'Poppins',sans-serif;font-weight:300}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1104px;margin:0 auto;padding:0 24px 80px}
+.top{position:sticky;top:14px;z-index:50;display:flex;justify-content:center;padding:14px 0}
+.top-in{display:flex;gap:6px;align-items:center;padding:8px 10px;border:1px solid rgba(197,157,255,.35);border-radius:999px;background:rgba(10,10,15,.85);backdrop-filter:blur(8px)}
+.top-in a,.top-in button{font-size:13px;font-weight:700;letter-spacing:.06em;color:#fff;padding:8px 16px;border-radius:999px;background:none;border:none;cursor:pointer;font-family:inherit;transition:background .35s}
+.top-in .active{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+h1{font-size:44px;font-weight:300;margin-top:56px}
+h1 b{font-weight:800;color:var(--lav)}
+.sub{color:#ddd;margin-top:10px;font-size:16px}
+.hairline{height:1px;width:100%;background:linear-gradient(90deg,#c59dff 0%,#7c3aed 55%,#5424bb 85%,#000 100%);margin:44px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{border:1px solid var(--line);border-radius:22px;padding:28px;background:#000}
+.panel h2{font-size:22px;font-weight:500}
+.panel h2 span{color:var(--lav);font-weight:800}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--lav);margin:20px 0 8px}
+select,input[type=text],textarea{width:100%;background:#000;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-family:inherit;font-size:15px}
+.upload{border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center;cursor:pointer;color:#ddd}
+.upload:hover{border-color:var(--lav)}
+.upload img{max-width:100%;max-height:280px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;gap:14px;height:44px;padding:0 8px 0 24px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--lav);font-weight:500;font-size:14px;cursor:pointer;font-family:inherit;margin-top:24px;transition:background .3s}
+.btn:hover{background:rgba(196,161,255,.08)}
+.btn .arr{width:28px;height:28px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;font-size:13px}
+.btn.ghost{background:transparent;color:var(--lav)}
+.work{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:14px}
+.work .th{width:56px;height:72px;border-radius:8px;background:linear-gradient(160deg,#160b2a,#2a1650);overflow:hidden;flex:none}
+.work .th img{width:100%;height:100%;object-fit:cover}
+.work .meta{flex:1}.work .meta b{font-weight:600;font-size:15px}
+.work .meta span{color:var(--lav);font-size:13px}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;cursor:pointer;font-size:15px}
+.icon-btn.del{color:#ff8fa3;border-color:rgba(255,143,163,.5)}
+.brand-row{display:flex;gap:14px;align-items:center;margin-top:14px}
+.brand-logo{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;text-align:center;overflow:hidden;flex:none}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.note{color:#aaa;font-size:13px;margin-top:14px;line-height:1.6}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#a855f7);padding:12px 26px;border-radius:999px;font-weight:600;font-size:14px;display:none;z-index:99}
+@media(max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:32px}.top-in{flex-wrap:wrap;justify-content:center}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Portfolio <span>CMS</span></h1>
-  <p>Add a work with its image, choose exactly which section it belongs to, and it appears there automatically. The newest work always goes first. To delete anything, press its Delete button. <a href="index.html">← Back to the site</a></p>
+<div class="top"><div class="top-in">
+<a href="index.html">WEBSITE</a>
+<button class="active" onclick="show('works',this)">WORKS</button>
+<button onclick="show('brands',this)">BRANDS</button>
+<button onclick="show('books',this)">BOOKS</button>
+</div></div>
 
-  <div class="card">
-    <h2>Add a new work</h2>
-    <label>1. Upload the image (Facebook post size works best)</label>
-    <input type="file" id="imgFile" accept="image/*" onchange="onFile(event)">
-    <img id="preview" class="preview" style="display:none">
-    <p class="hint">Sizes the site uses: portrait post 4:5 (1080×1350), landscape video 16:9 (1920×1080), reel 9:16 (1080×1920), page screenshot 16:10. The site crops automatically to fit, nothing gets stretched. Keep each image under 1 MB if you can, so the site stays fast.</p>
-    <label>2. Which section does it belong to?</label>
-    <select id="kind">
-      <option value="static">Portfolio — Static poster (4:5 portrait)</option>
-      <option value="motion">Portfolio — Motion video (16:9 landscape)</option>
-      <option value="reel">Portfolio — Reel / script (9:16 vertical)</option>
-      <option value="social">Social Media Management — managed page (16:10)</option>
-      <option value="brand">Brands — new brand logo</option>
-    </select>
-    <label>3. Select the brand — the work goes under that brand automatically</label>
-    <select id="brandSelect" onchange="onBrandSelect()"></select>
-    <input id="brand" placeholder="New brand name" style="display:none;margin-top:8px">
-    <label>4. Title / headline of the work</label><input id="title" placeholder="e.g. Elite ride with an invisible shield">
-    <label>5. Type (shown under the card)</label><input id="type" placeholder="e.g. Static poster">
-    <button onclick="addWork()">Add work — it goes first</button>
-  </div>
+<h1>CONTENT <b>CMS</b></h1>
+<p class="sub">Add your work here, it appears on the website automatically. Newest work first.</p>
+<div class="hairline"></div>
 
-  <div class="card">
-    <h2>Your works — newest first</h2>
-    <p class="hint">↑ ↓ moves a work up or down. Delete removes it from the site completely. After deleting, it is gone, so export a backup first if you might want it back.</p>
-    <div id="list"></div>
-  </div>
-
-  <div class="card">
-    <h2>Backup — so you never lose anything</h2>
-    <div class="row">
-      <button onclick="exportJSON()">Export backup (JSON)</button>
-      <button class="ghost" onclick="document.getElementById('file').click()">Import backup</button>
-      <button class="ghost" onclick="if(confirm('Reset all works to the original list?')){localStorage.removeItem('alinur_works');location.reload()}">Reset to original</button>
+<div id="tab-works">
+<div class="grid">
+  <div class="panel">
+    <h2>Add <span>New Work</span></h2>
+    <label>Creative Image / Video Cover</label>
+    <div class="upload" id="drop" onclick="document.getElementById('file').click()">
+      <div id="dropText">Click to upload image<br><small>Static 4:5 · Reel &amp; Motion 9:16 · Social 16:10</small></div>
+      <img id="preview" style="display:none">
     </div>
-    <input type="file" id="file" accept=".json" style="display:none" onchange="importJSON(event)">
-    <p style="margin-top:14px">How this connects to the live site: this panel saves in your browser for preview. On the live Cloudflare + GitHub site, the same kind of panel (Decap CMS at /admin) saves straight into GitHub, and Cloudflare rebuilds the site by itself within a minute. You will not need to send anything to me, and you will not need to re-upload anything to Cloudflare. You add the image, it goes live by itself.</p>
+    <input type="file" id="file" accept="image/*" hidden>
+    <label>Brand</label>
+    <select id="brandSelect"></select>
+    <label>Work Type</label>
+    <select id="typeSelect">
+      <option value="static">Static</option>
+      <option value="reel">Reel &amp; Motion</option>
+      <option value="social">Social Media Management</option>
+    </select>
+    <label>Caption (optional)</label>
+    <textarea id="caption" rows="2" placeholder="Write the caption..."></textarea>
+    <button class="btn" onclick="addWork()">Publish Work <span class="arr">↗</span></button>
+    <p class="note">Once published, this work appears first in the Portfolio, with the brand name and work type.</p>
+  </div>
+  <div class="panel">
+    <h2>All <span>Works</span></h2>
+    <p class="note" style="margin-top:6px">Use the arrows to reorder, edit to update, and ✕ to delete.</p>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <select id="filterBrand" onchange="render()"></select>
+      <select id="filterType" onchange="render()">
+        <option value="all">All Work Types</option><option value="static">Static</option>
+        <option value="reel">Reel &amp; Motion</option><option value="social">Social Media Management</option>
+      </select></div>
+    <div id="workList" style="max-height:560px;overflow-y:auto;padding-right:6px;margin-top:6px"></div>
   </div>
 </div>
+</div>
+
+<div id="tab-brands" style="display:none">
+<div class="grid">
+  <div class="panel">
+    <h2>Add <span>New Brand</span></h2>
+    <label>Brand Name</label>
+    <input type="text" id="newBrandName" placeholder="e.g. Alibaba.com">
+    <label>Brand Logo</label>
+    <div class="upload" onclick="document.getElementById('logoFile').click()">
+      <div id="logoText">Click to upload logo</div>
+      <img id="logoPreview" style="display:none;max-height:120px">
+    </div>
+    <input type="file" id="logoFile" accept="image/*" hidden>
+    <button class="btn" onclick="addBrand()">Add Brand <span class="arr">↗</span></button>
+    <p class="note">A new brand creates its profile with logo in the Brands section, and its name appears in the Portfolio filter automatically.</p>
+  </div>
+  <div class="panel">
+    <h2>All <span>Brands</span></h2>
+    <div id="brandList"></div>
+  </div>
+</div>
+</div>
+
+<div id="tab-books" style="display:none">
+<div class="grid">
+  <div class="panel">
+    <h2>Add <span>New Book</span></h2>
+    <label>Book Cover (Rokomari size 260 × 372)</label>
+    <div class="upload" onclick="document.getElementById('bookFile').click()">
+      <div id="bookText">Click to upload cover</div>
+      <img id="bookPreview" style="display:none;max-height:220px">
+    </div>
+    <input type="file" id="bookFile" accept="image/*" hidden>
+    <label>Book Name</label>
+    <input type="text" id="bookName" placeholder="Book name">
+    <label>Rokomari Link</label>
+    <input type="text" id="bookLink" placeholder="https://www.rokomari.com/book/...">
+    <button class="btn" onclick="addBook()">Add Book <span class="arr">↗</span></button>
+  </div>
+  <div class="panel">
+    <h2>My <span>Books</span></h2>
+    <div id="bookList"></div>
+  </div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const KEY='alinur_works';
-let works = (function(){ try{const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return []; })();
-let pendingImg = '';
-const KNOWN_BRANDS = ["Alibaba.com","Alibaba.com / SKYtech","SKYtech","Marketorr","AKS","Auto Mania","Africa Bangladesh","Africa Bangladesh Business Forum","Tapmad","Elite Communication","CODEZZI","skysource","UNICERT","Adira's Fashion","Tech Shield"];
-function brandOptions(){
-  const fromWorks = works.map(w=>w.brand);
-  const all = [...new Set([...KNOWN_BRANDS, ...fromWorks])];
-  document.getElementById('brandSelect').innerHTML =
-    all.map(b=>`<option value="${b}">${b}</option>`).join('') +
-    `<option value="__new__">+ Add a new brand…</option>`;
-}
-function onBrandSelect(){
-  const v = document.getElementById('brandSelect').value;
-  document.getElementById('brand').style.display = v==='__new__' ? 'block' : 'none';
-}
-function chosenBrand(){
-  const v = document.getElementById('brandSelect').value;
-  return v==='__new__' ? document.getElementById('brand').value.trim() : v;
-}
-function onFile(e){
-  const f=e.target.files[0]; if(!f) return;
-  if(f.size > 2*1024*1024){ alert('This image is over 2 MB. Please compress it first (under 1 MB is best) so the site stays fast.'); }
-  const r=new FileReader();
-  r.onload=()=>{ pendingImg=r.result; const p=document.getElementById('preview'); p.src=pendingImg; p.style.display='block'; };
-  r.readAsDataURL(f);
-}
-function save(){ localStorage.setItem(KEY, JSON.stringify(works)); render(); }
+let brands=JSON.parse(localStorage.getItem('alinur_brands')||'null')||[
+ {name:'Alibaba.com'},{name:'Alibaba.com - SKYtech'},{name:'Auto Mania'},
+ {name:'Africa Bangladesh Business Forum'},{name:'Marketorr'},{name:'Tapmad'}];
+let works=JSON.parse(localStorage.getItem('alinur_works')||'null')||[
+ {brand:'Alibaba.com',kind:'static'},{brand:'Alibaba.com - SKYtech',kind:'static'},
+ {brand:'Auto Mania',kind:'static'},{brand:'Africa Bangladesh Business Forum',kind:'reel'},
+ {brand:'Marketorr',kind:'social'},{brand:'Tapmad',kind:'social'}];
+let books=JSON.parse(localStorage.getItem('alinur_books')||'null')||[
+ {name:'Premer Mehfil',link:'https://www.rokomari.com/book/278706/premer-mehfil'},
+ {name:'Purification of the Love',link:'https://www.rokomari.com/book/231665/purification-of-the-love'},
+ {name:'Matrichaya',link:'https://www.rokomari.com/book/454339/matrichaya'}];
+let imgData='',logoData='',bookData='';let editingBrand=-1;
+function save(){localStorage.setItem('alinur_brands',JSON.stringify(brands));localStorage.setItem('alinur_works',JSON.stringify(works));localStorage.setItem('alinur_books',JSON.stringify(books));}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2400);}
+function show(tab,btn){['works','brands','books'].forEach(x=>document.getElementById('tab-'+x).style.display=x===tab?'block':'none');
+ document.querySelectorAll('.top-in button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function readFile(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(f);}
+document.getElementById('file').addEventListener('change',e=>readFile(e.target,d=>{imgData=d;const p=document.getElementById('preview');p.src=d;p.style.display='block';document.getElementById('dropText').style.display='none';}));
+document.getElementById('logoFile').addEventListener('change',e=>readFile(e.target,d=>{logoData=d;const p=document.getElementById('logoPreview');p.src=d;p.style.display='block';document.getElementById('logoText').style.display='none';}));
+document.getElementById('bookFile').addEventListener('change',e=>readFile(e.target,d=>{bookData=d;const p=document.getElementById('bookPreview');p.src=d;p.style.display='block';document.getElementById('bookText').style.display='none';}));
+const TYPE={static:'Static',reel:'Reel & Motion',social:'Social Media Management'};
 function render(){
-  document.getElementById('list').innerHTML = works.map((w,i)=>
-    `<div class="item">${w.img?`<img src="${w.img}">`:''}<div style="flex:1"><b>${w.title}</b><small>${w.brand} · ${w.type||w.kind} · ${w.kind==='brand'?'Brands section':'Portfolio'}</small></div><div><button class="small" onclick="move(${i},-1)">↑</button><button class="small" onclick="move(${i},1)">↓</button><button class="small danger" onclick="del(${i})">Delete</button></div></div>`
-  ).join('') || '<p>No works saved in this browser yet. Add your first one above, or import a backup.</p>';
+ document.getElementById('brandSelect').innerHTML=brands.map(b=>`<option>${b.name}</option>`).join('');
+ const fb=document.getElementById('filterBrand');const cur=fb.value||'all';
+ fb.innerHTML='<option value="all">All Brands</option>'+brands.map(b=>`<option ${cur===b.name?'selected':''}>${b.name}</option>`).join('');
+ const fBrand=document.getElementById('filterBrand').value||'all';
+ const fType=document.getElementById('filterType').value||'all';
+ document.getElementById('workList').innerHTML=works.map((w,i)=>({w,i})).filter(({w})=>(fBrand==='all'||w.brand===fBrand)&&(fType==='all'||w.kind===fType)).map(({w,i})=>`
+  <div class="work"><div class="th">${w.img?`<img src="${w.img}">`:''}</div>
+  <div class="meta"><b>${w.brand}</b><br><span>${TYPE[w.kind]||w.kind}</span></div>
+  <button class="icon-btn" onclick="move(${i},-1)">↑</button>
+  <button class="icon-btn" onclick="move(${i},1)">↓</button>
+  <button class="icon-btn" onclick="editWork(${i})" title="Edit">✎</button>
+  <button class="icon-btn del" onclick="delWork(${i})">✕</button></div>`).join('')||'<p class="note">No work found.</p>';
+ document.getElementById('brandList').innerHTML=brands.map((b,i)=> editingBrand===i ? `
+  <div class="brand-row"><div class="brand-logo">${b.logo?`<img src="${b.logo}">`:b.name}</div>
+  <input type="text" id="editBrandInput" value="${b.name}" style="flex:1" onkeydown="if(event.key==='Enter')saveBrand(${i})">
+  <button class="icon-btn" onclick="saveBrand(${i})" title="Save">✓</button>
+  <button class="icon-btn del" onclick="cancelBrand()" title="Cancel">✕</button></div>` : `
+  <div class="brand-row"><div class="brand-logo">${b.logo?`<img src="${b.logo}">`:b.name}</div>
+  <div style="flex:1"><b>${b.name}</b></div>
+  <button class="icon-btn" onclick="editBrand(${i})" title="Edit">✎</button>
+  <button class="icon-btn del" onclick="delBrand(${i})">✕</button></div>`).join('');
+ document.getElementById('bookList').innerHTML=books.map((b,i)=>`
+  <div class="work"><div class="th">${b.img?`<img src="${b.img}">`:''}</div>
+  <div class="meta"><b>${b.name}</b><br><span>Rokomari</span></div>
+  <button class="icon-btn del" onclick="delBook(${i})">✕</button></div>`).join('');
 }
-function addWork(){
-  const brand=chosenBrand(), title=document.getElementById('title').value.trim();
-  if(!brand||!title){ alert('Please fill in the brand name and the title.'); return; }
-  const kind=document.getElementById('kind').value;
-  works.unshift({brand, kind, type:document.getElementById('type').value.trim()||kind, title, tag:kind, img:pendingImg});
-  ['brand','title','type'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('imgFile').value=''; pendingImg='';
-  document.getElementById('preview').style.display='none';
-  save(); brandOptions(); alert('Added under ' + brand + '. It is now the first work on the site.');
-}
-function move(i,d){ const j=i+d; if(j<0||j>=works.length) return; [works[i],works[j]]=[works[j],works[i]]; save(); }
-function del(i){ if(confirm('Delete "'+works[i].title+'"? This removes it from the site.')){ works.splice(i,1); save(); } }
-function exportJSON(){
-  const blob=new Blob([JSON.stringify(works,null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='alinur-portfolio-works.json'; a.click();
-}
-function importJSON(e){
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=()=>{ try{ works=JSON.parse(r.result); save(); }catch(err){ alert('That file could not be read.'); } }; r.readAsText(f);
-}
-brandOptions();
+function addWork(){works.unshift({brand:document.getElementById('brandSelect').value,kind:document.getElementById('typeSelect').value,img:imgData,caption:document.getElementById('caption').value});
+ imgData='';document.getElementById('preview').style.display='none';document.getElementById('dropText').style.display='block';document.getElementById('caption').value='';
+ save();render();toast('Work published to the website');}
+function move(i,d){const j=i+d;if(j<0||j>=works.length)return;[works[i],works[j]]=[works[j],works[i]];save();render();}
+function delWork(i){works.splice(i,1);save();render();toast('Work deleted');}
+function addBrand(){const n=document.getElementById('newBrandName').value.trim();if(!n)return toast('Please write the brand name');
+ brands.push({name:n,logo:logoData});logoData='';document.getElementById('newBrandName').value='';
+ document.getElementById('logoPreview').style.display='none';document.getElementById('logoText').style.display='block';
+ save();render();toast('Brand added');}
+function delBrand(i){brands.splice(i,1);save();render();}
+function editBrand(i){editingBrand=i;render();
+ const inp=document.getElementById('editBrandInput');if(inp){inp.focus();inp.select();}}
+function saveBrand(i){const inp=document.getElementById('editBrandInput');const n=inp.value.trim();if(!n)return toast('Please write the brand name');
+ const old=brands[i].name;brands[i].name=n;
+ works.forEach(w=>{if(w.brand===old)w.brand=n;});
+ editingBrand=-1;save();render();toast('Brand updated');}
+function cancelBrand(){editingBrand=-1;render();}
+function editWork(i){const w=works[i];
+ document.getElementById('brandSelect').value=w.brand;
+ document.getElementById('typeSelect').value=w.kind;
+ document.getElementById('caption').value=w.caption||'';
+ if(w.img){imgData=w.img;const p=document.getElementById('preview');p.src=w.img;p.style.display='block';document.getElementById('dropText').style.display='none';}
+ works.splice(i,1);save();render();window.scrollTo({top:0,behavior:'smooth'});
+ toast('Editing, update and publish again');}
+function addBook(){const n=document.getElementById('bookName').value.trim();if(!n)return toast('Please write the book name');
+ books.unshift({name:n,link:document.getElementById('bookLink').value,img:bookData});bookData='';
+ document.getElementById('bookName').value='';document.getElementById('bookLink').value='';
+ document.getElementById('bookPreview').style.display='none';document.getElementById('bookText').style.display='block';
+ save();render();toast('Book added');}
+function delBook(i){books.splice(i,1);save();render();}
 render();
 </script>
 </body>
