@@ -199,10 +199,13 @@ function render(){
  document.getElementById('brandList').innerHTML=brands.map((b,i)=> editingBrand===i ? `
   <div class="brand-row"><div class="brand-logo">${b.logo?`<img src="${b.logo}">`:b.name}</div>
   <input type="text" id="editBrandInput" value="${b.name}" style="flex:1" onkeydown="if(event.key==='Enter')saveBrand(${i})">
+  <label class="icon-btn" title="${b.logo?'Change logo':'Add logo'}" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center">🖼<input type="file" accept="image/*" hidden onchange="editBrandLogo(${i},this)"></label>
   <button class="icon-btn" onclick="saveBrand(${i})" title="Save">✓</button>
   <button class="icon-btn del" onclick="cancelBrand()" title="Cancel">✕</button></div>` : `
   <div class="brand-row"><div class="brand-logo">${b.logo?`<img src="${b.logo}">`:b.name}</div>
   <div style="flex:1"><b>${b.name}</b></div>
+  <button class="icon-btn" onclick="moveBrand(${i},-1)" title="Move up">↑</button>
+  <button class="icon-btn" onclick="moveBrand(${i},1)" title="Move down">↓</button>
   <button class="icon-btn" onclick="editBrand(${i})" title="Edit">✎</button>
   <button class="icon-btn del" onclick="delBrand(${i})">✕</button></div>`).join('');
  document.getElementById('bookList').innerHTML=books.map((b,i)=>`
@@ -219,6 +222,7 @@ function addBrand(){const n=document.getElementById('newBrandName').value.trim()
  brands.push({name:n,logo:logoData});logoData='';document.getElementById('newBrandName').value='';
  document.getElementById('logoPreview').style.display='none';document.getElementById('logoText').style.display='block';
  save();render();toast('Brand added');}
+function moveBrand(i,d){const j=i+d;if(j<0||j>=brands.length)return;[brands[i],brands[j]]=[brands[j],brands[i]];save();render();}
 function delBrand(i){brands.splice(i,1);save();render();}
 function editBrand(i){editingBrand=i;render();
  const inp=document.getElementById('editBrandInput');if(inp){inp.focus();inp.select();}}
@@ -226,6 +230,8 @@ function saveBrand(i){const inp=document.getElementById('editBrandInput');const 
  const old=brands[i].name;brands[i].name=n;
  works.forEach(w=>{if(w.brand===old)w.brand=n;});
  editingBrand=-1;save();render();toast('Brand updated');}
+function editBrandLogo(i,input){const f=input.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{brands[i].logo=r.result;save();render();toast('Brand logo updated');};r.readAsDataURL(f);}
 function cancelBrand(){editingBrand=-1;render();}
 function editWork(i){const w=works[i];
  document.getElementById('brandSelect').value=w.brand;
