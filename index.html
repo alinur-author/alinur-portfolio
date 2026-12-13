@@ -105,7 +105,7 @@ footer{padding:26px 0 34px;text-align:center;color:#999;font-size:13px}
  .contact h2{font-size:44px}.pills{justify-content:center}
  .nav-in{gap:26px;flex-wrap:wrap;justify-content:center}
 }
-@media(max-width:560px){.cards4,.grid3,.books{grid-template-columns:1fr}.brand-grid{grid-template-columns:repeat(2,1fr)}h2.sec{font-size:38px}
+@media(max-width:560px){.cards4,.books{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr;gap:14px}.col-stack{gap:14px}.brand-grid{grid-template-columns:repeat(3,1fr);gap:22px 14px}.brand{font-size:11px;padding:8px;overflow:hidden}.reveal{opacity:1;transform:none}h2.sec{font-size:38px}
  .nav-in{gap:2px;padding:6px}.nav-in a{font-size:11px;padding:7px 10px}
  .hero{padding-top:110px}.hero h1{font-size:38px}.hero .name{font-size:24px;margin-top:34px}
  .hero-visual{height:480px}.hero-visual img{height:480px}
@@ -255,7 +255,7 @@ function render(){
   }).join('')+'</div>').join('')||'<p>No work here yet.</p>';
   let cmsBrands=window.__cmsBrands||null;
   const brandList=(cmsBrands&&cmsBrands.length)?cmsBrands:BRANDS.map(n=>({name:n}));
-  document.getElementById('brandGrid').innerHTML=brandList.map(b=>`<div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:b.name}</div>`).join('');
+  document.getElementById('brandGrid').innerHTML=brandList.map(b=>`<div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:contain;border-radius:50%">`:b.name}</div>`).join('');
 }
 document.getElementById('brandSelect').addEventListener('change',e=>{currentBrand=e.target.value;render();});
 document.getElementById('typeSelect').addEventListener('change',e=>{currentFilter=e.target.value;render();});
@@ -315,5 +315,6 @@ function copyCaption(){navigator.clipboard.writeText(__popCaption).then(()=>{
  const b=document.getElementById('copyBtn');b.firstChild.textContent='Copied ';
  setTimeout(()=>b.firstChild.textContent='Copy Caption ',1800);});}
 </script>
+<script>setTimeout(()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')),1200);</script>
 </body>
 </html>
