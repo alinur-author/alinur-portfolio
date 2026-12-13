@@ -65,8 +65,8 @@ select.chip{appearance:none;background:#000;color:#fff;border:1px solid rgba(196
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .work{border:1px solid rgba(147,51,234,.8);border-radius:24px;padding:14px;background:#000}
 .thumb{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,#160b2a,#2a1650);overflow:hidden}
-.thumb.reel{aspect-ratio:9/16}
-.thumb.social{aspect-ratio:16/10}
+.thumb.reel{aspect-ratio:3/4}
+.thumb.social{aspect-ratio:3/4}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb .tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(196,161,255,.6);padding:3px 12px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;z-index:2}
 .thumb .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
@@ -175,14 +175,14 @@ footer{padding:26px 0 34px;text-align:center;color:#999;font-size:13px}
     <select id="brandSelect" class="chip"></select>
     <select id="typeSelect" class="chip">
       <option value="all">Work Type: All Works</option>
-      <option value="static">Static</option>
-      <option value="motion">Motion</option>
-      <option value="reel">Reel &amp; Motion</option>
-      <option value="social">Social Media Management</option>
+      <option value="static">Static Copywriting</option>
+      
+      <option value="reel">Reel &amp; Motion Copywriting</option>
+      <option value="social">Social Media Management</option><option value="design">Creative Design</option>
     </select>
   </div>
   <div class="grid3" id="workGrid"></div>
-  <div class="center-btn"><a class="btn big" href="#portfolio" style="color:#fff">See More Creatives <span class="arr">↗</span></a></div>
+  <div class="center-btn"><button class="btn big" id="seeMore" style="color:#fff" onclick="window.__showAll=true;render();this.style.display='none'">See More Creatives <span class="arr">↗</span></button></div>
 </section>
 <div class="hairline"></div>
 
@@ -249,12 +249,11 @@ function renderBrands(){
 function render(){
   renderBrands();
   let list=works.filter(w=>(currentFilter==='all'||w.kind===currentFilter)&&(currentBrand==='all'||w.brand===currentBrand));
-  if(currentBrand==='all'&&currentFilter==='all') list=list.slice(0,15);
+  if(currentBrand==='all'&&currentFilter==='all'&&!window.__showAll) list=list.slice(0,15);
   document.getElementById('workGrid').innerHTML=list.map(w=>{
     const ratio=(w.kind==='motion'||w.kind==='reel')?'reel':w.kind==='social'?'social':'';
     const img=w.img?`<img src="${w.img}" alt="">`:'';
-    const tag=w.kind==='static'?'Static':w.kind==='motion'?'Motion':w.kind==='reel'?'Reel & Motion':'Social Media Management';
-    return `<article class="work reveal in"><div class="thumb ${ratio}">${img}<div class="cap"><div class="bn">${w.brand} <span class="wt">· ${tag}</span></div></div></div></article>`;
+    return `<article class="work reveal in" onclick="openWork(${works.indexOf(w)})" style="cursor:pointer"><div class="thumb ${ratio}">${img}</div></article>`;
   }).join('')||'<p>No work here yet.</p>';
   let cmsBrands=window.__cmsBrands||null;
   const brandList=(cmsBrands&&cmsBrands.length)?cmsBrands:BRANDS.map(n=>({name:n}));
@@ -269,6 +268,35 @@ document.querySelectorAll('.hairline').forEach(el=>ioLine.observe(el));
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav-in a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});
 ['home','services','portfolio','brands','contact'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el);});
 render();
+</script>
+<div id="workPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;align-items:center;justify-content:center;padding:24px" onclick="if(event.target===this)closeWork()">
+  <div style="max-width:520px;width:100%;border:1px solid rgba(196,161,255,.6);border-radius:22px;background:#000;padding:22px;max-height:90vh;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:start">
+      <div><div id="popBrand" style="font-size:20px;font-weight:600"></div>
+      <div id="popType" style="color:var(--lav);font-size:14px;margin-top:2px"></div></div>
+      <button onclick="closeWork()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(196,161,255,.6);background:transparent;color:#fff;cursor:pointer">✕</button>
+    </div>
+    <img id="popImg" style="width:100%;border-radius:14px;margin-top:16px;display:none">
+    <p id="popCaption" style="margin-top:16px;line-height:1.6;color:#eee;white-space:pre-wrap"></p>
+    <button id="copyBtn" class="btn big" style="color:#fff;margin-top:18px" onclick="copyCaption()">Copy Caption <span class="arr">↗</span></button>
+  </div>
+</div>
+<script>
+const TYPE_LABEL={static:'Static Copywriting',motion:'Motion Copywriting',reel:'Reel & Motion Copywriting',social:'Social Media Management',design:'Creative Design'};
+let __popCaption='';
+function openWork(i){const w=works[i];if(!w)return;
+ document.getElementById('popBrand').textContent=w.brand;
+ document.getElementById('popType').textContent=TYPE_LABEL[w.kind]||w.kind;
+ const img=document.getElementById('popImg');
+ if(w.img){img.src=w.img;img.style.display='block';}else img.style.display='none';
+ __popCaption=w.caption||'';
+ document.getElementById('popCaption').textContent=__popCaption;
+ document.getElementById('copyBtn').style.display=__popCaption?'inline-flex':'none';
+ const p=document.getElementById('workPopup');p.style.display='flex';}
+function closeWork(){document.getElementById('workPopup').style.display='none';}
+function copyCaption(){navigator.clipboard.writeText(__popCaption).then(()=>{
+ const b=document.getElementById('copyBtn');b.firstChild.textContent='Copied ';
+ setTimeout(()=>b.firstChild.textContent='Copy Caption ',1800);});}
 </script>
 </body>
 </html>
