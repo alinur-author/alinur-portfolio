@@ -78,7 +78,7 @@ select.chip{appearance:none;background:#000;color:#fff;border:1px solid rgba(196
 .center-btn{text-align:center;margin-top:46px}
 .brand-panel{border:1px solid rgba(196,161,255,.6);border-radius:24px;padding:34px 28px;margin-top:54px}
 .brand-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:56px 30px}
-.brand{aspect-ratio:1;overflow:hidden;border:1px solid rgba(196,161,255,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:13px;padding:12px}
+.brand{aspect-ratio:1;overflow:hidden;position:relative;border:1px solid rgba(196,161,255,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:13px;padding:12px}
 .books{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
 .book .cover{aspect-ratio:260/372;padding:0;overflow:hidden;border:1px solid rgba(196,161,255,.6);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(160deg,#160b2a,#2a1650)}
 .book .cover img{width:100%;height:100%;object-fit:cover;display:block}
@@ -255,7 +255,7 @@ function render(){
   }).join('')+'</div>').join('')||'<p>No work here yet.</p>';
   let cmsBrands=window.__cmsBrands||null;
   const brandList=(cmsBrands&&cmsBrands.length)?cmsBrands:BRANDS.map(n=>({name:n}));
-  document.getElementById('brandGrid').innerHTML=brandList.map(b=>`<div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`:b.name}</div>`).join('');
+  document.getElementById('brandGrid').innerHTML=brandList.map(b=>`<div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`:b.name}</div>`).join('');
 }
 document.getElementById('brandSelect').addEventListener('change',e=>{currentBrand=e.target.value;render();});
 document.getElementById('typeSelect').addEventListener('change',e=>{currentFilter=e.target.value;render();});
