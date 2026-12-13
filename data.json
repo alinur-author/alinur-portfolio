@@ -1,0 +1,86 @@
+{
+ "works": [
+  {
+   "brand": "Alibaba.com",
+   "kind": "static"
+  },
+  {
+   "brand": "Alibaba.com - SKYtech",
+   "kind": "static"
+  },
+  {
+   "brand": "Auto Mania",
+   "kind": "static"
+  },
+  {
+   "brand": "Alibaba.com",
+   "kind": "static"
+  },
+  {
+   "brand": "Alibaba.com - SKYtech",
+   "kind": "static"
+  },
+  {
+   "brand": "Auto Mania",
+   "kind": "static"
+  },
+  {
+   "brand": "Africa Bangladesh Business Forum",
+   "kind": "reel"
+  },
+  {
+   "brand": "Alibaba.com",
+   "kind": "reel"
+  },
+  {
+   "brand": "Marketorr",
+   "kind": "reel"
+  },
+  {
+   "brand": "Marketorr",
+   "kind": "social"
+  },
+  {
+   "brand": "Tapmad",
+   "kind": "social"
+  },
+  {
+   "brand": "Alibaba.com - SKYtech",
+   "kind": "social"
+  }
+ ],
+ "brands": [
+  {
+   "name": "Alibaba.com"
+  },
+  {
+   "name": "Alibaba.com - SKYtech"
+  },
+  {
+   "name": "Auto Mania"
+  },
+  {
+   "name": "Africa Bangladesh Business Forum"
+  },
+  {
+   "name": "Marketorr"
+  },
+  {
+   "name": "Tapmad"
+  }
+ ],
+ "books": [
+  {
+   "name": "Premer Mehfil",
+   "link": "https://www.rokomari.com/book/278706/premer-mehfil"
+  },
+  {
+   "name": "Purification of the Love",
+   "link": "https://www.rokomari.com/book/231665/purification-of-the-love"
+  },
+  {
+   "name": "Matrichaya",
+   "link": "https://www.rokomari.com/book/454339/matrichaya"
+  }
+ ]
+}

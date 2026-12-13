@@ -235,7 +235,12 @@ const DEFAULT_WORKS = [
   {brand:"Alibaba.com - SKYtech", kind:"social"}
 ];
 const BRANDS = ["AKS Steel","Tapmad","SKYtech","Marketorr","Alibaba.com","AUTO MANIA","Africa Bangladesh","Elite Communication","CODEZZI","skysource","M.A. AWAL MODEL SCHOOL","UNICERT","ADIRA'S FASHION","TECH SHIELD","SkyTech Global"];
-let works = (function(){ try{const s=localStorage.getItem('alinur_works'); if(s && JSON.parse(s).length) return JSON.parse(s);}catch(e){} return DEFAULT_WORKS.slice(); })();
+let works = DEFAULT_WORKS.slice();
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  if(d.works&&d.works.length)works=d.works;
+  if(d.brands&&d.brands.length)window.__cmsBrands=d.brands;
+  render();
+}).catch(()=>{});
 let currentFilter='all', currentBrand='all';
 function renderBrands(){
   const brands=[...new Set(works.map(w=>w.brand))];
@@ -251,7 +256,7 @@ function render(){
     const tag=w.kind==='static'?'Static':w.kind==='motion'?'Motion':w.kind==='reel'?'Reel & Motion':'Social Media Management';
     return `<article class="work reveal in"><div class="thumb ${ratio}">${img}<div class="cap"><div class="bn">${w.brand} <span class="wt">· ${tag}</span></div></div></div></article>`;
   }).join('')||'<p>No work here yet.</p>';
-  let cmsBrands=null;try{cmsBrands=JSON.parse(localStorage.getItem('alinur_brands')||'null');}catch(e){}
+  let cmsBrands=window.__cmsBrands||null;
   const brandNames=(cmsBrands&&cmsBrands.length)?cmsBrands.map(b=>b.name):BRANDS;
   document.getElementById('brandGrid').innerHTML=brandNames.map(b=>`<div class="brand">${b}</div>`).join('');
 }
