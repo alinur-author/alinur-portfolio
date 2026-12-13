@@ -191,7 +191,7 @@ function readFile(input,cb){const f=input.files[0];if(!f)return;const r=new File
 document.getElementById('file').addEventListener('change',e=>readFile(e.target,d=>{imgData=d;const p=document.getElementById('preview');p.src=d;p.style.display='block';document.getElementById('dropText').style.display='none';}));
 document.getElementById('logoFile').addEventListener('change',e=>readFile(e.target,d=>{logoData=d;const p=document.getElementById('logoPreview');p.src=d;p.style.display='block';document.getElementById('logoText').style.display='none';}));
 document.getElementById('bookFile').addEventListener('change',e=>readFile(e.target,d=>{bookData=d;const p=document.getElementById('bookPreview');p.src=d;p.style.display='block';document.getElementById('bookText').style.display='none';}));
-const TYPE={static:'Static Copywriting',motion:'Motion Copywriting',reel:'Reel & Motion Copywriting',social:'Social Media Management',design:'Creative Design'};
+const TYPE={static:'Static Copywriting',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
 function render(){
  document.getElementById('brandSelect').innerHTML=brands.map(b=>`<option>${b.name}</option>`).join('');
  const fb=document.getElementById('filterBrand');const cur=fb.value||'all';
