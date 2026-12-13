@@ -50,6 +50,26 @@ select,input[type=text],textarea{width:100%;background:#000;color:#fff;border:1p
 </style>
 </head>
 <body>
+<div id="lock" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center">
+<div style="text-align:center;padding:24px">
+<div style="font-size:28px;font-weight:800;color:#c4a1ff;margin-bottom:8px">CMS - Portfolio</div>
+<div style="color:#aaa;margin-bottom:20px;font-size:14px">Enter password to continue</div>
+<input id="lockPass" type="password" placeholder="Password" style="background:#111;border:1px solid #333;color:#fff;padding:14px 18px;border-radius:999px;width:260px;text-align:center;outline:none;font-size:15px">
+<br><button onclick="unlock()" style="margin-top:16px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:0;padding:13px 42px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px">Unlock</button>
+<div id="lockErr" style="color:#f87171;margin-top:14px;font-size:13px;display:none">Wrong password</div>
+</div></div>
+<script>
+const LOCK_HASH='ac77b4ba753bc4e3a4a7a5ad7ae85d4d76266aec7b07af3eef5195f61a5a6fce';
+if(sessionStorage.getItem('cms_unlocked')==='1')document.getElementById('lock').style.display='none';
+async function unlock(){
+  const v=document.getElementById('lockPass').value;
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===LOCK_HASH){sessionStorage.setItem('cms_unlocked','1');document.getElementById('lock').style.display='none';}
+  else document.getElementById('lockErr').style.display='block';
+}
+document.getElementById('lockPass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+</script>
 <div class="wrap">
 <div class="top"><div class="top-in">
 <a href="index.html">WEBSITE</a>
