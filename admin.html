@@ -75,10 +75,6 @@ select,input[type=text],textarea{width:100%;background:#000;color:#fff;border:1p
     <select id="brandSelect"></select>
     <label>Work Type</label>
     <select id="typeSelect"><option value="static">Static Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
-    <div id="captionGroup"><label>Caption (optional)</label>
-    <textarea id="caption" rows="2" placeholder="Write the caption..."></textarea></div>
-    <div id="linkGroup" style="display:none"><label id="linkLabel">Website URL (optional)</label>
-    <input id="workLink" placeholder="https://..."></div>
     <button class="btn" onclick="addWork()">Publish Work <span class="arr">↗</span></button>
     <p class="note">Once published, this work appears first in the Portfolio, with the brand name and work type.</p>
   </div>
@@ -214,8 +210,8 @@ function render(){
   <div class="meta"><b>${b.name}</b><br><span>Rokomari</span></div>
   <button class="icon-btn del" onclick="delBook(${i})">✕</button></div>`).join('');
 }
-function addWork(){works.unshift({brand:document.getElementById('brandSelect').value,kind:document.getElementById('typeSelect').value,img:imgData,caption:document.getElementById('caption').value,link:document.getElementById('workLink').value});
- imgData='';document.getElementById('preview').style.display='none';document.getElementById('dropText').style.display='block';document.getElementById('caption').value='';
+function addWork(){works.unshift({brand:document.getElementById('brandSelect').value,kind:document.getElementById('typeSelect').value,img:imgData});
+ imgData='';document.getElementById('preview').style.display='none';document.getElementById('dropText').style.display='block';
  save();render();toast('Work published to the website');}
 function move(i,d){const j=i+d;if(j<0||j>=works.length)return;[works[i],works[j]]=[works[j],works[i]];save();render();}
 function delWork(i){works.splice(i,1);save();render();toast('Work deleted');}
@@ -234,7 +230,6 @@ function cancelBrand(){editingBrand=-1;render();}
 function editWork(i){const w=works[i];
  document.getElementById('brandSelect').value=w.brand;
  document.getElementById('typeSelect').value=w.kind;
- document.getElementById('caption').value=w.caption||'';
  if(w.img){imgData=w.img;const p=document.getElementById('preview');p.src=w.img;p.style.display='block';document.getElementById('dropText').style.display='none';}
  works.splice(i,1);save();render();window.scrollTo({top:0,behavior:'smooth'});
  toast('Editing, update and publish again');}
@@ -249,14 +244,6 @@ fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   if(d.works)works=d.works; if(d.brands)brands=d.brands; if(d.books)books=d.books; render();
 }).catch(()=>{});
 
-</script>
-<script>
-function toggleFields(){const t=document.getElementById('typeSelect').value;
- const linkTypes={web:'Website URL (optional)',social:'Social Media Link (optional)'};
- document.getElementById('linkGroup').style.display=linkTypes[t]?'block':'none';
- if(linkTypes[t])document.getElementById('linkLabel').textContent=linkTypes[t];
- document.getElementById('captionGroup').style.display=(t==='web')?'none':'block';}
-document.getElementById('typeSelect').addEventListener('change',toggleFields);toggleFields();
 </script>
 </body>
 </html>
