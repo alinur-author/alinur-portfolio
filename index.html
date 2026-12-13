@@ -268,15 +268,29 @@ const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){docu
 render();
 </script>
 <div id="workPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;align-items:center;justify-content:center;padding:24px" onclick="if(event.target===this)closeWork()">
-  <div style="max-width:520px;width:100%;border:1px solid rgba(196,161,255,.6);border-radius:22px;background:#000;padding:22px;max-height:90vh;overflow-y:auto">
-    <div style="display:flex;justify-content:space-between;align-items:start">
-      <div><div id="popBrand" style="font-size:20px;font-weight:600"></div>
-      <div id="popType" style="color:var(--lav);font-size:14px;margin-top:2px"></div></div>
+  <div style="max-width:880px;width:100%;border:1px solid rgba(196,161,255,.6);border-radius:22px;background:#000;padding:22px;max-height:90vh;overflow-y:auto">
+    <div style="display:flex;justify-content:flex-end">
       <button onclick="closeWork()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(196,161,255,.6);background:transparent;color:#fff;cursor:pointer">✕</button>
     </div>
-    <img id="popImg" style="width:100%;border-radius:14px;margin-top:16px;display:none">
-    <p id="popCaption" style="margin-top:16px;line-height:1.6;color:#eee;white-space:pre-wrap"></p>
-    <button id="copyBtn" class="btn big" style="color:#fff;margin-top:18px" onclick="copyCaption()">Copy Caption <span class="arr">↗</span></button>
+    <div class="pop-flex" style="display:flex;gap:26px;margin-top:6px">
+      <img id="popImg" style="width:52%;border-radius:14px;display:none;align-self:flex-start">
+      <div style="flex:1;min-width:0">
+        <div style="color:var(--lav);font-size:13px;letter-spacing:.08em">BRAND NAME</div>
+        <div id="popBrand" style="font-size:22px;font-weight:600;margin-top:2px"></div>
+        <div style="color:var(--lav);font-size:13px;letter-spacing:.08em;margin-top:20px">WORK TYPE</div>
+        <div id="popType" style="font-size:17px;margin-top:2px"></div>
+        <div id="popCaptionWrap" style="display:none">
+          <div style="color:var(--lav);font-size:13px;letter-spacing:.08em;margin-top:20px">CAPTION</div>
+          <p id="popCaption" style="margin-top:4px;line-height:1.6;color:#eee;white-space:pre-wrap"></p>
+          <button id="copyBtn" class="btn big" style="color:#fff;margin-top:14px" onclick="copyCaption()">Copy Caption <span class="arr">↗</span></button>
+        </div>
+        <div id="popLinkWrap" style="display:none">
+          <div id="popLinkLabel" style="color:var(--lav);font-size:13px;letter-spacing:.08em;margin-top:20px">WEBSITE URL</div>
+          <a id="popLink" target="_blank" rel="noopener" style="color:#fff;word-break:break-all;display:inline-block;margin-top:4px"></a>
+        </div>
+      </div>
+    </div>
+    <style>@media(max-width:700px){.pop-flex{flex-direction:column}.pop-flex img{width:100%!important}}</style>
   </div>
 </div>
 <script>
@@ -289,7 +303,12 @@ function openWork(i){const w=works[i];if(!w)return;
  if(w.img){img.src=w.img;img.style.display='block';}else img.style.display='none';
  __popCaption=w.caption||'';
  document.getElementById('popCaption').textContent=__popCaption;
- document.getElementById('copyBtn').style.display=__popCaption?'inline-flex':'none';
+ document.getElementById('popCaptionWrap').style.display=__popCaption?'block':'none';
+ const lw=document.getElementById('popLinkWrap');
+ if(w.link){lw.style.display='block';
+  document.getElementById('popLinkLabel').textContent=w.kind==='social'?'SOCIAL MEDIA LINK':'WEBSITE URL';
+  const la=document.getElementById('popLink');la.href=w.link;la.textContent=w.link;}
+ else lw.style.display='none';
  const p=document.getElementById('workPopup');p.style.display='flex';}
 function closeWork(){document.getElementById('workPopup').style.display='none';}
 function copyCaption(){navigator.clipboard.writeText(__popCaption).then(()=>{
