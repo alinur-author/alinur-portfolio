@@ -257,8 +257,8 @@ function render(){
     return `<article class="work reveal in"><div class="thumb ${ratio}">${img}<div class="cap"><div class="bn">${w.brand} <span class="wt">· ${tag}</span></div></div></div></article>`;
   }).join('')||'<p>No work here yet.</p>';
   let cmsBrands=window.__cmsBrands||null;
-  const brandNames=(cmsBrands&&cmsBrands.length)?cmsBrands.map(b=>b.name):BRANDS;
-  document.getElementById('brandGrid').innerHTML=brandNames.map(b=>`<div class="brand">${b}</div>`).join('');
+  const brandList=(cmsBrands&&cmsBrands.length)?cmsBrands:BRANDS.map(n=>({name:n}));
+  document.getElementById('brandGrid').innerHTML=brandList.map(b=>`<div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:b.name}</div>`).join('');
 }
 document.getElementById('brandSelect').addEventListener('change',e=>{currentBrand=e.target.value;render();});
 document.getElementById('typeSelect').addEventListener('change',e=>{currentFilter=e.target.value;render();});
