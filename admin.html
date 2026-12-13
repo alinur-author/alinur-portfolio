@@ -74,11 +74,7 @@ select,input[type=text],textarea{width:100%;background:#000;color:#fff;border:1p
     <label>Brand</label>
     <select id="brandSelect"></select>
     <label>Work Type</label>
-    <select id="typeSelect">
-      <option value="static">Static Copywriting</option>
-      <option value="reel">Reel &amp; Motion Copywriting</option>
-      <option value="social">Social Media Management</option><option value="design">Creative Design</option>
-    </select>
+    <select id="typeSelect"><option value="static">Static Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
     <label>Caption (optional)</label>
     <textarea id="caption" rows="2" placeholder="Write the caption..."></textarea>
     <button class="btn" onclick="addWork()">Publish Work <span class="arr">↗</span></button>
@@ -89,10 +85,7 @@ select,input[type=text],textarea{width:100%;background:#000;color:#fff;border:1p
     <p class="note" style="margin-top:6px">Use the arrows to reorder, edit to update, and ✕ to delete.</p>
     <div style="display:flex;gap:10px;margin-top:16px">
       <select id="filterBrand" onchange="render()"></select>
-      <select id="filterType" onchange="render()">
-        <option value="all">All Work Types</option><option value="static">Static Copywriting</option>
-        <option value="reel">Reel &amp; Motion Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option>
-      </select></div>
+      <select id="filterType" onchange="render()"><option value="all">All Work Types</option><option value="static">Static Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select></div>
     <div id="workList" style="max-height:560px;overflow-y:auto;padding-right:6px;margin-top:6px"></div>
   </div>
 </div>
