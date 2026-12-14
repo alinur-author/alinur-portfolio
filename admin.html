@@ -177,6 +177,22 @@ async function publishToGitHub(){
   if(!token){toast('Saved');return;}
   try{
     toast('Publishing to website...');
+    const head0={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
+    const api0=`https://api.github.com/repos/${GH_REPO}`;
+    const extraFiles=[];
+    async function fileFromDataUrl(dataUrl,prefix){
+      const m=dataUrl.match(/^data:([^;]+);base64,(.*)$/);if(!m)return dataUrl;
+      const ext=m[1].includes('png')?'png':'jpg';
+      let h=0;const s=m[2];for(let i=0;i<s.length;i+=997)h=(h*31+s.charCodeAt(i))>>>0;
+      const path='images/'+prefix+'-'+h.toString(36)+'-'+s.length+'.'+ext;
+      const r=await fetch(`${api0}/git/blobs`,{method:'POST',headers:head0,body:JSON.stringify({content:s,encoding:'base64'})});
+      if(!r.ok)throw new Error('image '+r.status);
+      const b=await r.json();extraFiles.push({path,mode:'100644',type:'blob',sha:b.sha});
+      return path;
+    }
+    for(const w of works){if(w.img&&w.img.startsWith('data:'))w.img=await fileFromDataUrl(w.img,'work');}
+    for(const b of brands){if(b.logo&&b.logo.startsWith('data:'))b.logo=await fileFromDataUrl(b.logo,'brand');}
+    for(const b of books){if(b.img&&b.img.startsWith('data:'))b.img=await fileFromDataUrl(b.img,'book');}
     const data={works,brands,books};
     const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1))));
     const head={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
@@ -187,7 +203,7 @@ async function publishToGitHub(){
     const blobRes=await fetch(`${api}/git/blobs`,{method:'POST',headers:head,body:JSON.stringify({content,encoding:'base64'})});
     if(!blobRes.ok)throw new Error(blobRes.status);
     const blob=await blobRes.json();
-    const treeRes=await fetch(`${api}/git/trees`,{method:'POST',headers:head,body:JSON.stringify({base_tree:commit.tree.sha,tree:[{path:'data.json',mode:'100644',type:'blob',sha:blob.sha},...(pendingVideoBlob?[{path:pendingVideoBlob.path,mode:'100644',type:'blob',sha:pendingVideoBlob.sha}]:[])]})});
+    const treeRes=await fetch(`${api}/git/trees`,{method:'POST',headers:head,body:JSON.stringify({base_tree:commit.tree.sha,tree:[{path:'data.json',mode:'100644',type:'blob',sha:blob.sha},...(pendingVideoBlob?[{path:pendingVideoBlob.path,mode:'100644',type:'blob',sha:pendingVideoBlob.sha}]:[]),...extraFiles]})});
     if(!treeRes.ok)throw new Error(treeRes.status);
     const tree=await treeRes.json();
     const commitRes=await fetch(`${api}/git/commits`,{method:'POST',headers:head,body:JSON.stringify({message:'Update content from CMS',tree:tree.sha,parents:[parent]})});
