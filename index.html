@@ -252,7 +252,7 @@ function render(){
   document.getElementById('workGrid').innerHTML=cols.map(col=>'<div class="col-stack">'+col.map(w=>{
     const ratio=(w.kind==='motion'||w.kind==='reel')?'reel':w.kind==='social'?'social':'';
     const LABELS={static:'Static Copywriting',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
-    const img=w.video?`<video src="${w.video}#t=0.5" muted loop playsinline autoplay preload="auto" style="width:100%;height:100%;object-fit:cover;display:block"></video><span style="position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(124,58,237,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;pointer-events:none">&#9654;</span>`:(w.img?`<img src="${w.img}" alt="">`:'');
+    const img=w.video?`<img src="posters/${w.video.split('/').pop().replace('.mp4','.jpg')}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'"><span style="position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(124,58,237,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;pointer-events:none">&#9654;</span>`:(w.img?`<img src="${w.img}" alt="">`:'');
     return `<article class="work reveal in" onclick="openWork(${works.indexOf(w)})" style="cursor:pointer"><div class="thumb ${ratio}" style="position:relative">${img}</div><div class="work-type">${LABELS[w.kind]||w.kind}</div></article>`;
   }).join('')+'</div>').join('')||'<p>No work here yet.</p>';
   let cmsBrands=window.__cmsBrands||null;
