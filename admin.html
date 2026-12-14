@@ -86,12 +86,12 @@ document.getElementById('lockPass').addEventListener('keydown',e=>{if(e.key==='E
 <div class="grid">
   <div class="panel">
     <h2>Add <span>New Work</span></h2>
-    <label>Creative Image / Video Cover</label>
+    <label>Creative Image / Video</label>
     <div class="upload" id="drop" onclick="document.getElementById('file').click()">
-      <div id="dropText">Click to upload image<br><small>Static 4:5 · Reel &amp; Motion 9:16 · Social 16:10</small></div>
-      <img id="preview" style="display:none">
+      <div id="dropText">Click to upload image or video<br><small>Static 4:5 · Reel &amp; Motion 9:16 · Social 16:10 · Video MP4</small></div>
+      <img id="preview" style="display:none"><video id="previewVideo" style="display:none;max-width:100%;max-height:320px;border-radius:12px" controls muted playsinline></video>
     </div>
-    <input type="file" id="file" accept="image/*" hidden>
+    <input type="file" id="file" accept="image/*,video/*" hidden>
     <label>Brand</label>
     <select id="brandSelect"></select>
     <label>Work Type</label>
@@ -169,7 +169,7 @@ let books=JSON.parse(localStorage.getItem('alinur_books')||'null')||[
  {name:'Premer Mehfil',link:'https://www.rokomari.com/book/278706/premer-mehfil'},
  {name:'Purification of the Love',link:'https://www.rokomari.com/book/231665/purification-of-the-love'},
  {name:'Matrichaya',link:'https://www.rokomari.com/book/454339/matrichaya'}];
-let imgData='',logoData='',bookData='';let editingBrand=-1;
+let imgData='',logoData='',bookData='',pendingVideo=null;let editingBrand=-1;
 function save(){try{localStorage.removeItem('alinur_works');localStorage.removeItem('alinur_brands');localStorage.removeItem('alinur_books');}catch(e){}publishToGitHub();}
 const GH_REPO='alinur-author/alinur-portfolio';
 async function publishToGitHub(){
@@ -210,7 +210,20 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.sty
 function show(tab,btn){['works','brands','books'].forEach(x=>document.getElementById('tab-'+x).style.display=x===tab?'block':'none');
  document.querySelectorAll('.top-in button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
 function readFile(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(f);}
-document.getElementById('file').addEventListener('change',e=>readFile(e.target,d=>{imgData=d;const p=document.getElementById('preview');p.src=d;p.style.display='block';document.getElementById('dropText').style.display='none';}));
+document.getElementById('file').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const p=document.getElementById('preview'),pv=document.getElementById('previewVideo');
+ document.getElementById('dropText').style.display='none';
+ if(f.type.startsWith('video/')){
+   if(f.size>25*1024*1024){toast('Video is larger than 25 MB, please use a smaller video');return;}
+   pendingVideo=f;imgData='';p.style.display='none';
+   pv.src=URL.createObjectURL(f);pv.style.display='block';
+   pv.onloadeddata=()=>{try{const c=document.createElement('canvas');const s=Math.min(1,480/pv.videoWidth);c.width=pv.videoWidth*s;c.height=pv.videoHeight*s;c.getContext('2d').drawImage(pv,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.72);}catch(err){}};
+ }else{
+   pendingVideo=null;pv.style.display='none';
+   readFile(e.target,d=>{imgData=d;p.src=d;p.style.display='block';});
+ }
+});
 document.getElementById('logoFile').addEventListener('change',e=>readFile(e.target,d=>{logoData=d;const p=document.getElementById('logoPreview');p.src=d;p.style.display='block';document.getElementById('logoText').style.display='none';}));
 document.getElementById('bookFile').addEventListener('change',e=>readFile(e.target,d=>{bookData=d;const p=document.getElementById('bookPreview');p.src=d;p.style.display='block';document.getElementById('bookText').style.display='none';}));
 const TYPE={static:'Static Copywriting',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
@@ -244,9 +257,43 @@ function render(){
   <div class="meta"><b>${b.name}</b><br><span>Rokomari</span></div>
   <button class="icon-btn del" onclick="delBook(${i})">✕</button></div>`).join('');
 }
-function addWork(){works.unshift({brand:document.getElementById('brandSelect').value,kind:document.getElementById('typeSelect').value,img:imgData});
- imgData='';document.getElementById('preview').style.display='none';document.getElementById('dropText').style.display='block';
- save();render();toast('Work published to the website');}
+async function uploadVideoFile(file){
+ const token=localStorage.getItem('alinur_gh_token');if(!token)throw new Error('no token');
+ const head={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
+ const api=`https://api.github.com/repos/${GH_REPO}`;
+ const buf=await file.arrayBuffer();let bin='';const bytes=new Uint8Array(buf);
+ for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+ const content=btoa(bin);
+ const path='videos/'+Date.now()+'.mp4';
+ const ref=await (await fetch(`${api}/git/ref/heads/main`,{headers:head})).json();
+ const parent=ref.object.sha;
+ const commit=await (await fetch(`${api}/git/commits/${parent}`,{headers:head})).json();
+ const blobRes=await fetch(`${api}/git/blobs`,{method:'POST',headers:head,body:JSON.stringify({content,encoding:'base64'})});
+ if(!blobRes.ok)throw new Error(blobRes.status);
+ const blob=await blobRes.json();
+ const treeRes=await fetch(`${api}/git/trees`,{method:'POST',headers:head,body:JSON.stringify({base_tree:commit.tree.sha,tree:[{path,mode:'100644',type:'blob',sha:blob.sha}]})});
+ if(!treeRes.ok)throw new Error(treeRes.status);
+ const tree=await treeRes.json();
+ const commitRes=await fetch(`${api}/git/commits`,{method:'POST',headers:head,body:JSON.stringify({message:'Add video from CMS',tree:tree.sha,parents:[parent]})});
+ if(!commitRes.ok)throw new Error(commitRes.status);
+ const nc=await commitRes.json();
+ const res=await fetch(`${api}/git/refs/heads/main`,{method:'PATCH',headers:head,body:JSON.stringify({sha:nc.sha})});
+ if(!res.ok)throw new Error(res.status);
+ return path;
+}
+async function addWork(){
+ const brand=document.getElementById('brandSelect').value,kind=document.getElementById('typeSelect').value;
+ let video='';
+ if(pendingVideo){
+   toast('Uploading video, please wait...');
+   try{video=await uploadVideoFile(pendingVideo);}catch(e){toast('Video upload failed, check connection');return;}
+ }
+ works.unshift({brand,kind,img:imgData,video});
+ imgData='';pendingVideo=null;document.getElementById('preview').style.display='none';
+ const pv=document.getElementById('previewVideo');pv.pause();pv.removeAttribute('src');pv.style.display='none';
+ document.getElementById('dropText').style.display='block';
+ save();render();toast('Work published to the website');
+}
 function move(i,d){const j=i+d;if(j<0||j>=works.length)return;[works[i],works[j]]=[works[j],works[i]];save();render();}
 function delWork(i){works.splice(i,1);save();render();toast('Work deleted');}
 function addBrand(){const n=document.getElementById('newBrandName').value.trim();if(!n)return toast('Please write the brand name');

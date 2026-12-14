@@ -251,7 +251,7 @@ function render(){
   list.forEach((w,i)=>cols[i%3].push(w));
   document.getElementById('workGrid').innerHTML=cols.map(col=>'<div class="col-stack">'+col.map(w=>{
     const ratio=(w.kind==='motion'||w.kind==='reel')?'reel':w.kind==='social'?'social':'';
-    const img=w.img?`<img src="${w.img}" alt="">`:'';
+    const img=w.video?`<video src="${w.video}" poster="${w.img||''}" muted loop playsinline preload="metadata" style="width:100%;display:block"></video>`:(w.img?`<img src="${w.img}" alt="">`:'');
     return `<article class="work reveal in" onclick="openWork(${works.indexOf(w)})" style="cursor:pointer"><div class="thumb ${ratio}">${img}</div><div class="work-type">${(window.TYPE_LABEL||{})[w.kind]||w.kind}</div></article>`;
   }).join('')+'</div>').join('')||'<p>No work here yet.</p>';
   let cmsBrands=window.__cmsBrands||null;
@@ -274,7 +274,7 @@ render();
       <button onclick="closeWork()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(196,161,255,.6);background:transparent;color:#fff;cursor:pointer">✕</button>
     </div>
     <div class="pop-flex" style="display:flex;gap:26px;margin-top:6px">
-      <img id="popImg" style="width:52%;border-radius:14px;display:none;align-self:flex-start">
+      <img id="popImg" style="width:52%;border-radius:14px;display:none;align-self:flex-start"><video id="popVideo" style="width:52%;border-radius:14px;display:none;align-self:flex-start" controls playsinline></video>
       <div style="flex:1;min-width:0">
         <div style="color:var(--lav);font-size:13px;letter-spacing:.08em">BRAND NAME</div>
         <div id="popBrand" style="font-size:22px;font-weight:600;margin-top:2px"></div>
@@ -291,7 +291,7 @@ render();
         </div>
       </div>
     </div>
-    <style>@media(max-width:700px){.pop-flex{flex-direction:column}.pop-flex img{width:100%!important}}</style>
+    <style>@media(max-width:700px){.pop-flex{flex-direction:column}.pop-flex img,.pop-flex video{width:100%!important}}</style>
   </div>
 </div>
 <script>
@@ -300,8 +300,9 @@ let __popCaption='';
 function openWork(i){const w=works[i];if(!w)return;
  document.getElementById('popBrand').textContent=w.brand;
  document.getElementById('popType').textContent=TYPE_LABEL[w.kind]||w.kind;
- const img=document.getElementById('popImg');
- if(w.img){img.src=w.img;img.style.display='block';}else img.style.display='none';
+ const img=document.getElementById('popImg'),vid=document.getElementById('popVideo');
+ if(w.video){img.style.display='none';vid.src=w.video;vid.poster=w.img||'';vid.style.display='block';vid.play().catch(()=>{});}
+ else{vid.pause();vid.removeAttribute('src');vid.style.display='none';if(w.img){img.src=w.img;img.style.display='block';}else img.style.display='none';}
  __popCaption=w.caption||'';
  document.getElementById('popCaption').textContent=__popCaption;
  document.getElementById('popCaptionWrap').style.display=__popCaption?'block':'none';
@@ -311,7 +312,7 @@ function openWork(i){const w=works[i];if(!w)return;
   const la=document.getElementById('popLink');la.href=w.link;la.textContent=w.link;}
  else lw.style.display='none';
  const p=document.getElementById('workPopup');p.style.display='flex';}
-function closeWork(){document.getElementById('workPopup').style.display='none';}
+function closeWork(){const v=document.getElementById('popVideo');if(v)v.pause();document.getElementById('workPopup').style.display='none';}
 function copyCaption(){navigator.clipboard.writeText(__popCaption).then(()=>{
  const b=document.getElementById('copyBtn');b.firstChild.textContent='Copied ';
  setTimeout(()=>b.firstChild.textContent='Copy Caption ',1800);});}
