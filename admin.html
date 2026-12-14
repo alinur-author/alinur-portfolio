@@ -169,7 +169,7 @@ let books=JSON.parse(localStorage.getItem('alinur_books')||'null')||[
  {name:'Premer Mehfil',link:'https://www.rokomari.com/book/278706/premer-mehfil'},
  {name:'Purification of the Love',link:'https://www.rokomari.com/book/231665/purification-of-the-love'},
  {name:'Matrichaya',link:'https://www.rokomari.com/book/454339/matrichaya'}];
-let imgData='',logoData='',bookData='',pendingVideo=null;let editingBrand=-1;
+let imgData='',logoData='',bookData='',pendingVideo=null,pendingVideoBlob=null;let editingBrand=-1;
 function save(){try{localStorage.removeItem('alinur_works');localStorage.removeItem('alinur_brands');localStorage.removeItem('alinur_books');}catch(e){}publishToGitHub();}
 const GH_REPO='alinur-author/alinur-portfolio';
 async function publishToGitHub(){
@@ -187,7 +187,7 @@ async function publishToGitHub(){
     const blobRes=await fetch(`${api}/git/blobs`,{method:'POST',headers:head,body:JSON.stringify({content,encoding:'base64'})});
     if(!blobRes.ok)throw new Error(blobRes.status);
     const blob=await blobRes.json();
-    const treeRes=await fetch(`${api}/git/trees`,{method:'POST',headers:head,body:JSON.stringify({base_tree:commit.tree.sha,tree:[{path:'data.json',mode:'100644',type:'blob',sha:blob.sha}]})});
+    const treeRes=await fetch(`${api}/git/trees`,{method:'POST',headers:head,body:JSON.stringify({base_tree:commit.tree.sha,tree:[{path:'data.json',mode:'100644',type:'blob',sha:blob.sha},...(pendingVideoBlob?[{path:pendingVideoBlob.path,mode:'100644',type:'blob',sha:pendingVideoBlob.sha}]:[])]})});
     if(!treeRes.ok)throw new Error(treeRes.status);
     const tree=await treeRes.json();
     const commitRes=await fetch(`${api}/git/commits`,{method:'POST',headers:head,body:JSON.stringify({message:'Update content from CMS',tree:tree.sha,parents:[parent]})});
@@ -195,8 +195,8 @@ async function publishToGitHub(){
     const newCommit=await commitRes.json();
     const res=await fetch(`${api}/git/refs/heads/main`,{method:'PATCH',headers:head,body:JSON.stringify({sha:newCommit.sha})});
     if(!res.ok)throw new Error(res.status);
-    toast('Published live for everyone');
-  }catch(e){toast('Publish failed, check GitHub connection');}
+    pendingVideoBlob=null;toast('Published live for everyone');
+  }catch(e){toast('Publish failed: '+e.message);}
 }
 function connectGitHub(){
   const t=document.getElementById('ghToken').value.trim();
@@ -265,20 +265,10 @@ async function uploadVideoFile(file){
  for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
  const content=btoa(bin);
  const path='videos/'+Date.now()+'.mp4';
- const ref=await (await fetch(`${api}/git/ref/heads/main`,{headers:head})).json();
- const parent=ref.object.sha;
- const commit=await (await fetch(`${api}/git/commits/${parent}`,{headers:head})).json();
  const blobRes=await fetch(`${api}/git/blobs`,{method:'POST',headers:head,body:JSON.stringify({content,encoding:'base64'})});
- if(!blobRes.ok)throw new Error(blobRes.status);
+ if(!blobRes.ok)throw new Error('video '+blobRes.status);
  const blob=await blobRes.json();
- const treeRes=await fetch(`${api}/git/trees`,{method:'POST',headers:head,body:JSON.stringify({base_tree:commit.tree.sha,tree:[{path,mode:'100644',type:'blob',sha:blob.sha}]})});
- if(!treeRes.ok)throw new Error(treeRes.status);
- const tree=await treeRes.json();
- const commitRes=await fetch(`${api}/git/commits`,{method:'POST',headers:head,body:JSON.stringify({message:'Add video from CMS',tree:tree.sha,parents:[parent]})});
- if(!commitRes.ok)throw new Error(commitRes.status);
- const nc=await commitRes.json();
- const res=await fetch(`${api}/git/refs/heads/main`,{method:'PATCH',headers:head,body:JSON.stringify({sha:nc.sha})});
- if(!res.ok)throw new Error(res.status);
+ pendingVideoBlob={path,sha:blob.sha};
  return path;
 }
 async function addWork(){
