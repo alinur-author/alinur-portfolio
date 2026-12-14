@@ -170,7 +170,7 @@ let books=JSON.parse(localStorage.getItem('alinur_books')||'null')||[
  {name:'Purification of the Love',link:'https://www.rokomari.com/book/231665/purification-of-the-love'},
  {name:'Matrichaya',link:'https://www.rokomari.com/book/454339/matrichaya'}];
 let imgData='',logoData='',bookData='',pendingVideo=null,pendingVideoBlob=null;let editingBrand=-1;
-function save(){try{localStorage.removeItem('alinur_works');localStorage.removeItem('alinur_brands');localStorage.removeItem('alinur_books');}catch(e){}publishToGitHub();}
+function save(){try{localStorage.removeItem('alinur_works');localStorage.removeItem('alinur_brands');localStorage.removeItem('alinur_books');}catch(e){}return publishToGitHub();}
 const GH_REPO='alinur-author/alinur-portfolio';
 async function publishToGitHub(){
   const token=localStorage.getItem('alinur_gh_token');
@@ -298,7 +298,7 @@ async function addWork(){
  imgData='';pendingVideo=null;document.getElementById('preview').style.display='none';
  const pv=document.getElementById('previewVideo');pv.pause();pv.removeAttribute('src');pv.style.display='none';
  document.getElementById('dropText').style.display='block';
- save();render();toast('Work published to the website');
+ render();await save();toast('Work published to the website');
 }
 function move(i,d){const j=i+d;if(j<0||j>=works.length)return;[works[i],works[j]]=[works[j],works[i]];save();render();}
 function delWork(i){works.splice(i,1);save();render();toast('Work deleted');}
