@@ -77,6 +77,7 @@ select.chip{appearance:none;background:#000;color:#fff;border:1px solid rgba(196
 .thumb .cap .bn{color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em}
 .thumb .cap .wt{color:var(--lav);font-weight:500}
 .center-btn{text-align:center;margin-top:46px}
+.type-tabs{display:flex;gap:8px;overflow-x:auto;padding:26px 2px 6px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}.type-tab{flex:0 0 auto;border:1px solid rgba(196,161,255,.7);background:transparent;color:#eee;border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:inherit}.type-tab.on{background:linear-gradient(90deg,#c59dff,#7b4dff);color:#000;font-weight:700;border-color:transparent}.brand-row{display:flex;justify-content:flex-end;margin:10px 0 8px}.work-sec{margin-top:44px}.work-sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}.work-sec-head h3{font-size:17px;letter-spacing:.06em;font-weight:600}.work-sec-head button{background:none;border:none;color:var(--lav);font-size:13px;cursor:pointer;font-family:inherit}.work-grid{display:grid;gap:20px}.wg-static,.wg-carousel{grid-template-columns:repeat(4,1fr)}.wg-reel,.wg-motion{grid-template-columns:repeat(5,1fr)}.wg-social,.wg-web{grid-template-columns:repeat(3,1fr)}.wg-video,.wg-design{grid-template-columns:repeat(4,1fr)}.thumb.carousel{aspect-ratio:1}.thumb.static{aspect-ratio:4/5}.work-brand{padding:10px 4px 4px;font-size:12px;color:#bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:900px){.wg-static,.wg-carousel,.wg-video,.wg-design{grid-template-columns:repeat(3,1fr)}.wg-reel,.wg-motion{grid-template-columns:repeat(4,1fr)}.wg-social,.wg-web{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.type-tabs{justify-content:flex-start;flex-wrap:nowrap}.wg-static,.wg-carousel,.wg-video,.wg-design{grid-template-columns:repeat(2,1fr);gap:12px}.wg-reel,.wg-motion{grid-template-columns:repeat(3,1fr);gap:10px}.wg-social,.wg-web{grid-template-columns:repeat(2,1fr);gap:12px}.work-grid{gap:12px}}
 .brand-panel{border:1px solid rgba(196,161,255,.6);border-radius:24px;padding:34px 28px;margin-top:54px}
 .brand-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:44px 30px}.brand-item{display:flex;flex-direction:column;align-items:center;gap:12px}.brand-item .brand{width:100%}.brand-name{text-align:center;font-size:13px;font-weight:500;color:#eee;line-height:1.35}
 .brand{aspect-ratio:1;overflow:hidden;position:relative;border:1px solid rgba(196,161,255,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:13px;padding:12px}
@@ -174,12 +175,9 @@ footer{padding:26px 0 34px;text-align:center;color:#999;font-size:13px}
 <section id="portfolio">
   <h2 class="sec"><span class="bold">PORTFOLIO</span></h2>
   <div class="ideas"><span class="light">IDEAS IN</span><br><span class="bold">ACTION</span></div>
-  <div class="filters">
-    <select id="brandSelect" class="chip"></select>
-    <select id="typeSelect" class="chip"><option value="all">All Works</option><option value="static">Static Copywriting</option><option value="carousel">Carousel</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
-  </div>
-  <div class="grid3" id="workGrid"></div>
-  <div class="center-btn"><button class="btn big" id="seeMore" style="color:#fff" onclick="window.__showAll=true;render();this.style.display='none'">See More Creatives <span class="arr">↗</span></button></div>
+  <div class="type-tabs" id="typeTabs"></div>
+  <div class="brand-row"><select id="brandSelect" class="chip"></select></div>
+  <div id="workGrid"></div>
 </section>
 <div class="hairline"></div>
 
@@ -243,6 +241,31 @@ function renderBrands(){
   const brands=[...new Set([...(window.__cmsBrands||[]).map(b=>b.name),...works.map(w=>w.brand)])];
   document.getElementById('brandSelect').innerHTML='<option value="all">Brands: All Brands</option>'+brands.map(b=>`<option value="${b}" ${currentBrand===b?'selected':''}>${b}</option>`).join('');
 }
+function workCard(w){
+    const ratio=(w.kind==='motion'||w.kind==='reel')?'reel':w.kind==='social'?'social':w.kind==='carousel'?'carousel':'static';
+    const img=w.video?`<img src="posters/${w.video.split('/').pop().replace('.mp4','.jpg')}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.onerror=null;this.src='${w.img||''}'"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;padding-left:3px;pointer-events:none">&#9654;</span>`:`<img src="${w.img||''}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
+    const carBadge=(w.images&&w.images.length>1)?`<span style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;pointer-events:none">&#10697; ${w.images.length}</span>`:'';
+    return `<article class="work reveal in" onclick="openWork(${works.indexOf(w)})" style="cursor:pointer"><div class="thumb ${ratio}" style="position:relative">${img}${carBadge}</div><div class="work-brand">${w.brand}</div></article>`;
+}
+function setTypeFilter(k){currentFilter=k;render();document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});}
+function render(){
+  renderBrands();
+  const TYPES=[['static','Static Copywriting',8],['carousel','Carousel',4],['reel','Reel & Motion Script Writing',5],['video','Video Script',4],['web','Web Copywriting',6],['social','Social Media Management',6],['design','Creative Design',8]];
+  const present=TYPES.filter(([k])=>works.some(w=>w.kind===k||(k==='reel'&&w.kind==='motion')));
+  document.getElementById('typeTabs').innerHTML=[['all','All Works'],...present.map(([k,l])=>[k,l])].map(([k,l])=>`<button class="type-tab ${currentFilter===k?'on':''}" onclick="setTypeFilter('${k}')">${l}</button>`).join('');
+  const list=works.filter(w=>currentBrand==='all'||w.brand===currentBrand);
+  document.getElementById('workGrid').innerHTML=present.filter(([k])=>currentFilter==='all'||currentFilter===k).map(([k,label,limit])=>{
+    const items=list.filter(w=>w.kind===k||(k==='reel'&&w.kind==='motion'));
+    if(!items.length)return '';
+    const shown=currentFilter==='all'?items.slice(0,limit):items;
+    return `<div class="work-sec"><div class="work-sec-head"><h3>${label.toUpperCase()}</h3>${currentFilter==='all'&&items.length>limit?`<button onclick="setTypeFilter('${k}')">See all ${items.length} &#8599;</button>`:''}</div><div class="work-grid wg-${k}">${shown.map(workCard).join('')}</div></div>`;
+  }).join('')||'<p>No work here yet.</p>';
+  let cmsBrands=window.__cmsBrands||null;
+  const brandList=(cmsBrands&&cmsBrands.length)?cmsBrands:BRANDS.map(n=>({name:n}));
+  document.getElementById('brandGrid').innerHTML=brandList.map(b=>`<div class="brand-item"><div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`:b.name}</div><div class="brand-name">${b.name}</div></div>`).join('');
+}
+document.getElementById('brandSelect').innerHTML='<option value="all">Brands: All Brands</option>'+brands.map(b=>`<option value="${b}" ${currentBrand===b?'selected':''}>${b}</option>`).join('');
+}
 function render(){
   renderBrands();
   let list=works.filter(w=>(currentFilter==='all'||w.kind===currentFilter)&&(currentBrand==='all'||w.brand===currentBrand));
@@ -261,7 +284,6 @@ function render(){
   document.getElementById('brandGrid').innerHTML=brandList.map(b=>`<div class="brand-item"><div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`:b.name}</div><div class="brand-name">${b.name}</div></div>`).join('');
 }
 document.getElementById('brandSelect').addEventListener('change',e=>{currentBrand=e.target.value;render();});
-document.getElementById('typeSelect').addEventListener('change',e=>{currentFilter=e.target.value;render();});
 const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%4)*0.12+'s';e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
 document.querySelectorAll('section,.scard,.brand-panel,.book').forEach(el=>{el.classList.add('reveal');io.observe(el);});
 const ioLine=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:0,rootMargin:'0px 0px -40px 0px'});
