@@ -88,14 +88,14 @@ document.getElementById('lockPass').addEventListener('keydown',e=>{if(e.key==='E
     <h2>Add <span>New Work</span></h2>
     <label>Creative Image / Video</label>
     <div class="upload" id="drop" onclick="document.getElementById('file').click()">
-      <div id="dropText">Click to upload image or video<br><small>Static 4:5 · Reel &amp; Motion 9:16 · Social 16:10 · Video MP4</small></div>
+      <div id="dropText">Click to upload image, carousel images, or video<br><small>Static 4:5 · Carousel select all images together · Reel &amp; Motion 9:16 · Social 16:10 · Video MP4</small></div>
       <img id="preview" style="display:none"><video id="previewVideo" style="display:none;max-width:100%;max-height:320px;border-radius:12px" controls muted playsinline></video>
     </div>
-    <input type="file" id="file" accept="image/*,video/*" hidden>
+    <input type="file" id="file" accept="image/*,video/*" multiple hidden>
     <label>Brand</label>
     <select id="brandSelect"></select>
     <label>Work Type</label>
-    <select id="typeSelect"><option value="static">Static Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
+    <select id="typeSelect"><option value="static">Static Copywriting</option><option value="carousel">Carousel</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
     <button class="btn" onclick="addWork()">Publish Work <span class="arr">↗</span></button>
     <p class="note">Once published, this work appears first in the Portfolio, with the brand name and work type.</p>
   </div>
@@ -104,7 +104,7 @@ document.getElementById('lockPass').addEventListener('keydown',e=>{if(e.key==='E
     <p class="note" style="margin-top:6px">Use the arrows to reorder, edit to update, and ✕ to delete.</p>
     <div style="display:flex;gap:10px;margin-top:16px">
       <select id="filterBrand" onchange="render()"></select>
-      <select id="filterType" onchange="render()"><option value="all">All Work Types</option><option value="static">Static Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select></div>
+      <select id="filterType" onchange="render()"><option value="all">All Work Types</option><option value="static">Static Copywriting</option><option value="carousel">Carousel</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select></div>
     <div id="workList" style="max-height:560px;overflow-y:auto;padding-right:6px;margin-top:6px"></div>
   </div>
 </div>
@@ -169,7 +169,7 @@ let books=JSON.parse(localStorage.getItem('alinur_books')||'null')||[
  {name:'Premer Mehfil',link:'https://www.rokomari.com/book/278706/premer-mehfil'},
  {name:'Purification of the Love',link:'https://www.rokomari.com/book/231665/purification-of-the-love'},
  {name:'Matrichaya',link:'https://www.rokomari.com/book/454339/matrichaya'}];
-let imgData='',logoData='',bookData='',pendingVideo=null,pendingVideoBlob=null;let editingBrand=-1;
+let imgData='',imgDataArray=[],logoData='',bookData='',pendingVideo=null,pendingVideoBlob=null;let editingBrand=-1;
 function save(){try{localStorage.removeItem('alinur_works');localStorage.removeItem('alinur_brands');localStorage.removeItem('alinur_books');}catch(e){}return publishToGitHub();}
 const GH_REPO='alinur-author/alinur-portfolio';
 async function publishToGitHub(){
@@ -190,7 +190,7 @@ async function publishToGitHub(){
       const b=await r.json();extraFiles.push({path,mode:'100644',type:'blob',sha:b.sha});
       return path;
     }
-    for(const w of works){if(w.img&&w.img.startsWith('data:'))w.img=await fileFromDataUrl(w.img,'work');}
+    for(const w of works){if(w.img&&w.img.startsWith('data:'))w.img=await fileFromDataUrl(w.img,'work');if(w.images){for(let j=0;j<w.images.length;j++){if(w.images[j]&&w.images[j].startsWith('data:'))w.images[j]=await fileFromDataUrl(w.images[j],'carousel');}}}
     for(const b of brands){if(b.logo&&b.logo.startsWith('data:'))b.logo=await fileFromDataUrl(b.logo,'brand');}
     for(const b of books){if(b.img&&b.img.startsWith('data:'))b.img=await fileFromDataUrl(b.img,'book');}
     const data={works,brands,books};
@@ -236,13 +236,14 @@ document.getElementById('file').addEventListener('change',e=>{
    pv.src=URL.createObjectURL(f);pv.style.display='block';
    pv.onloadeddata=()=>{try{const c=document.createElement('canvas');const s=Math.min(1,480/pv.videoWidth);c.width=pv.videoWidth*s;c.height=pv.videoHeight*s;c.getContext('2d').drawImage(pv,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.72);}catch(err){}};
  }else{
-   pendingVideo=null;pv.style.display='none';
-   readFile(e.target,d=>{imgData=d;p.src=d;p.style.display='block';});
+   pendingVideo=null;pv.style.display='none';imgDataArray=[];
+   const files=[...e.target.files].filter(x=>x.type.startsWith('image/'));
+   let done=0;files.forEach((file,idx)=>{const r=new FileReader();r.onload=ev=>{imgDataArray[idx]=ev.target.result;done++;if(idx===0){imgData=ev.target.result;p.src=ev.target.result;p.style.display='block';}if(done===files.length&&files.length>1){document.getElementById('typeSelect').value='carousel';toast(files.length+' carousel images selected');}};r.readAsDataURL(file);});
  }
 });
 document.getElementById('logoFile').addEventListener('change',e=>readFile(e.target,d=>{logoData=d;const p=document.getElementById('logoPreview');p.src=d;p.style.display='block';document.getElementById('logoText').style.display='none';}));
 document.getElementById('bookFile').addEventListener('change',e=>readFile(e.target,d=>{bookData=d;const p=document.getElementById('bookPreview');p.src=d;p.style.display='block';document.getElementById('bookText').style.display='none';}));
-const TYPE={static:'Static Copywriting',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
+const TYPE={static:'Static Copywriting',carousel:'Carousel',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
 function render(){
  document.getElementById('brandSelect').innerHTML=brands.map(b=>`<option>${b.name}</option>`).join('');
  const fb=document.getElementById('filterBrand');const cur=fb.value||'all';
@@ -294,8 +295,8 @@ async function addWork(){
    toast('Uploading video, please wait...');
    try{video=await uploadVideoFile(pendingVideo);}catch(e){toast('Video upload failed, check connection');return;}
  }
- works.unshift({brand,kind,img:imgData,video});
- imgData='';pendingVideo=null;document.getElementById('preview').style.display='none';
+ const images=(kind==='carousel'&&imgDataArray.length>1)?imgDataArray.slice():undefined;works.unshift({brand,kind,img:imgData,video,...(images?{images}:{})});
+ imgData='';imgDataArray=[];pendingVideo=null;document.getElementById('preview').style.display='none';
  const pv=document.getElementById('previewVideo');pv.pause();pv.removeAttribute('src');pv.style.display='none';
  document.getElementById('dropText').style.display='block';
  render();await save();toast('Work published to the website');

@@ -176,7 +176,7 @@ footer{padding:26px 0 34px;text-align:center;color:#999;font-size:13px}
   <div class="ideas"><span class="light">IDEAS IN</span><br><span class="bold">ACTION</span></div>
   <div class="filters">
     <select id="brandSelect" class="chip"></select>
-    <select id="typeSelect" class="chip"><option value="all">All Works</option><option value="static">Static Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
+    <select id="typeSelect" class="chip"><option value="all">All Works</option><option value="static">Static Copywriting</option><option value="carousel">Carousel</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
   </div>
   <div class="grid3" id="workGrid"></div>
   <div class="center-btn"><button class="btn big" id="seeMore" style="color:#fff" onclick="window.__showAll=true;render();this.style.display='none'">See More Creatives <span class="arr">↗</span></button></div>
@@ -251,9 +251,10 @@ function render(){
   list.forEach((w,i)=>cols[i%3].push(w));
   document.getElementById('workGrid').innerHTML=cols.map(col=>'<div class="col-stack">'+col.map(w=>{
     const ratio=(w.kind==='motion'||w.kind==='reel')?'reel':w.kind==='social'?'social':'';
-    const LABELS={static:'Static Copywriting',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
-    const img=w.video?`<img src="posters/${w.video.split('/').pop().replace('.mp4','.jpg')}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;padding-left:3px;pointer-events:none">&#9654;</span>`:(w.img?`<img src="${w.img}" alt="">`:'');
-    return `<article class="work reveal in" onclick="openWork(${works.indexOf(w)})" style="cursor:pointer"><div class="thumb ${ratio}" style="position:relative">${img}</div><div class="work-type">${LABELS[w.kind]||w.kind}</div></article>`;
+    const LABELS={static:'Static Copywriting',carousel:'Carousel',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
+    const img=w.video?`<img src="posters/${w.video.split('/').pop().replace('.mp4','.jpg')}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.onerror=null;this.src='${w.img||''}'"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;padding-left:3px;pointer-events:none">&#9654;</span>`:(w.img?`<img src="${w.img}" alt="">`:'');
+    const carBadge=(w.images&&w.images.length>1)?`<span style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;pointer-events:none">&#10697; ${w.images.length}</span>`:'';
+    return `<article class="work reveal in" onclick="openWork(${works.indexOf(w)})" style="cursor:pointer"><div class="thumb ${ratio}" style="position:relative">${img}${carBadge}</div><div class="work-type">${LABELS[w.kind]||w.kind}</div></article>`;
   }).join('')+'</div>').join('')||'<p>No work here yet.</p>';
   let cmsBrands=window.__cmsBrands||null;
   const brandList=(cmsBrands&&cmsBrands.length)?cmsBrands:BRANDS.map(n=>({name:n}));
@@ -275,7 +276,13 @@ render();
       <button onclick="closeWork()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(196,161,255,.6);background:transparent;color:#fff;cursor:pointer">✕</button>
     </div>
     <div class="pop-flex" style="display:flex;gap:26px;margin-top:6px">
-      <img id="popImg" style="width:52%;border-radius:14px;display:none;align-self:flex-start"><video id="popVideo" style="width:52%;border-radius:14px;display:none;align-self:flex-start" controls playsinline></video>
+      <div id="popMediaWrap" style="width:52%;position:relative;align-self:flex-start"><img id="popImg" style="width:100%;border-radius:14px;display:none">
+      <div id="carControls" style="display:none">
+        <button onclick="carMove(-1)" aria-label="Previous" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:18px">&#8249;</button>
+        <button onclick="carMove(1)" aria-label="Next" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:18px">&#8250;</button>
+        <div id="carCount" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600"></div>
+        <div id="carDots" style="position:absolute;left:0;right:0;bottom:12px;display:flex;gap:6px;justify-content:center"></div>
+      </div></div><video id="popVideo" style="width:52%;border-radius:14px;display:none;align-self:flex-start" controls playsinline></video>
       <div style="flex:1;min-width:0">
         <div style="color:var(--lav);font-size:13px;letter-spacing:.08em">BRAND NAME</div>
         <div id="popBrand" style="font-size:22px;font-weight:600;margin-top:2px"></div>
@@ -292,18 +299,20 @@ render();
         </div>
       </div>
     </div>
-    <style>@media(max-width:700px){.pop-flex{flex-direction:column}.pop-flex img,.pop-flex video{width:100%!important}}</style>
+    <style>@media(max-width:700px){.pop-flex{flex-direction:column}.pop-flex img,.pop-flex video,#popMediaWrap{width:100%!important}}</style>
   </div>
 </div>
 <script>
-window.TYPE_LABEL={static:'Static Copywriting',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
-let __popCaption='';
+window.TYPE_LABEL={static:'Static Copywriting',carousel:'Carousel',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
+let __popCaption='';let __carImages=[],__carIndex=0;
+function carShow(){const img=document.getElementById('popImg');if(!__carImages.length)return;img.src=__carImages[__carIndex];img.style.display='block';document.getElementById('carCount').textContent=(__carIndex+1)+' / '+__carImages.length;document.getElementById('carDots').innerHTML=__carImages.map((_,j)=>`<span style="width:7px;height:7px;border-radius:50%;background:${j===__carIndex?'#fff':'rgba(255,255,255,.45)'}"></span>`).join('');}
+function carMove(d){if(!__carImages.length)return;__carIndex=(__carIndex+d+__carImages.length)%__carImages.length;carShow();}
 function openWork(i){const w=works[i];if(!w)return;
  document.getElementById('popBrand').textContent=w.brand;
  document.getElementById('popType').textContent=TYPE_LABEL[w.kind]||w.kind;
  const img=document.getElementById('popImg'),vid=document.getElementById('popVideo');
- if(w.video){img.style.display='none';vid.src=w.video;vid.poster=w.img||'';vid.style.display='block';vid.play().catch(()=>{});}
- else{vid.pause();vid.removeAttribute('src');vid.style.display='none';if(w.img){img.src=w.img;img.style.display='block';}else img.style.display='none';}
+ if(w.video){document.getElementById('carControls').style.display='none';img.style.display='none';vid.src=w.video;vid.poster=w.img||'';vid.style.display='block';vid.play().catch(()=>{});}
+ else{vid.pause();vid.removeAttribute('src');vid.style.display='none';__carImages=(w.images&&w.images.length>1)?w.images:[];__carIndex=0;document.getElementById('carControls').style.display=__carImages.length?'block':'none';if(__carImages.length)carShow();else if(w.img){img.src=w.img;img.style.display='block';}else img.style.display='none';}
  __popCaption=w.caption||'';
  document.getElementById('popCaption').textContent=__popCaption;
  document.getElementById('popCaptionWrap').style.display=__popCaption?'block':'none';
@@ -313,6 +322,7 @@ function openWork(i){const w=works[i];if(!w)return;
   const la=document.getElementById('popLink');la.href=w.link;la.textContent=w.link;}
  else lw.style.display='none';
  const p=document.getElementById('workPopup');p.style.display='flex';}
+let __touchX=null;document.addEventListener('touchstart',e=>{__touchX=e.touches[0].clientX;},{passive:true});document.addEventListener('touchend',e=>{if(__touchX===null||!__carImages.length)return;const dx=e.changedTouches[0].clientX-__touchX;if(Math.abs(dx)>40)carMove(dx<0?1:-1);__touchX=null;},{passive:true});
 function closeWork(){const v=document.getElementById('popVideo');if(v)v.pause();document.getElementById('workPopup').style.display='none';}
 function copyCaption(){navigator.clipboard.writeText(__popCaption).then(()=>{
  const b=document.getElementById('copyBtn');b.firstChild.textContent='Copied ';
