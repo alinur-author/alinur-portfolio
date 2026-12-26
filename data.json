@@ -1,6 +1,24 @@
 {
  "works": [
   {
+   "brand": "Marketorr",
+   "kind": "static",
+   "img": "images/work-3vvrjy-654444.jpg",
+   "video": ""
+  },
+  {
+   "brand": "SkyTech: Channel Partner of Alibaba",
+   "kind": "static",
+   "img": "images/work-1umd1wl-262508.jpg",
+   "video": ""
+  },
+  {
+   "brand": "Marketorr",
+   "kind": "static",
+   "img": "images/work-8ec54u-157116.jpg",
+   "video": ""
+  },
+  {
    "brand": "Auto Mania",
    "kind": "static",
    "img": "images/work-u8pmiz-166652.jpg",
