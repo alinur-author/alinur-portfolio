@@ -2,6 +2,12 @@
  "works": [
   {
    "brand": "SkyTech: Channel Partner of Alibaba",
+   "kind": "reel",
+   "img": "images/work-rq4bs-4252.jpg",
+   "video": "videos/1798296042581.mp4"
+  },
+  {
+   "brand": "SkyTech: Channel Partner of Alibaba",
    "kind": "static",
    "img": "images/work-82yblb-374820.jpg",
    "video": ""
