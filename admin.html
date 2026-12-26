@@ -95,7 +95,7 @@ document.getElementById('lockPass').addEventListener('keydown',e=>{if(e.key==='E
     <label>Brand</label>
     <select id="brandSelect"></select>
     <label>Work Type</label>
-    <select id="typeSelect"><option value="static">Static Copywriting</option><option value="carousel">Carousel</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
+    <select id="typeSelect"><option value="static">Static Copywriting</option><option value="carousel">Carousel Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select>
     <button class="btn" onclick="addWork()">Publish Work <span class="arr">↗</span></button>
     <p class="note">Once published, this work appears first in the Portfolio, with the brand name and work type.</p>
   </div>
@@ -104,7 +104,7 @@ document.getElementById('lockPass').addEventListener('keydown',e=>{if(e.key==='E
     <p class="note" style="margin-top:6px">Use the arrows to reorder, edit to update, and ✕ to delete.</p>
     <div style="display:flex;gap:10px;margin-top:16px">
       <select id="filterBrand" onchange="render()"></select>
-      <select id="filterType" onchange="render()"><option value="all">All Work Types</option><option value="static">Static Copywriting</option><option value="carousel">Carousel</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select></div>
+      <select id="filterType" onchange="render()"><option value="all">All Work Types</option><option value="static">Static Copywriting</option><option value="carousel">Carousel Copywriting</option><option value="reel">Reel &amp; Motion Script Writing</option><option value="video">Video Script</option><option value="web">Web Copywriting</option><option value="social">Social Media Management</option><option value="design">Creative Design</option></select></div>
     <div id="workList" style="max-height:560px;overflow-y:auto;padding-right:6px;margin-top:6px"></div>
   </div>
 </div>
@@ -243,7 +243,7 @@ document.getElementById('file').addEventListener('change',e=>{
 });
 document.getElementById('logoFile').addEventListener('change',e=>readFile(e.target,d=>{logoData=d;const p=document.getElementById('logoPreview');p.src=d;p.style.display='block';document.getElementById('logoText').style.display='none';}));
 document.getElementById('bookFile').addEventListener('change',e=>readFile(e.target,d=>{bookData=d;const p=document.getElementById('bookPreview');p.src=d;p.style.display='block';document.getElementById('bookText').style.display='none';}));
-const TYPE={static:'Static Copywriting',carousel:'Carousel',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
+const TYPE={static:'Static Copywriting',carousel:'Carousel Copywriting',motion:'Reel & Motion Script Writing',reel:'Reel & Motion Script Writing',video:'Video Script',web:'Web Copywriting',social:'Social Media Management',design:'Creative Design'};
 function render(){
  document.getElementById('brandSelect').innerHTML=brands.map(b=>`<option>${b.name}</option>`).join('');
  const fb=document.getElementById('filterBrand');const cur=fb.value||'all';
