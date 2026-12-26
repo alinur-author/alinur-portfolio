@@ -1,6 +1,12 @@
 {
  "works": [
   {
+   "brand": "Auto Mania",
+   "kind": "static",
+   "img": "images/work-xkdns6-217456.jpg",
+   "video": ""
+  },
+  {
    "brand": "SkyTech: Channel Partner of Alibaba",
    "kind": "reel",
    "img": "images/work-w73t-3292.jpg",
