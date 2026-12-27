@@ -1,6 +1,24 @@
 {
  "works": [
   {
+   "brand": "Alibaba.com",
+   "kind": "static",
+   "img": "images/work-x8ax6a-327468.jpg",
+   "video": ""
+  },
+  {
+   "brand": "Alibaba.com",
+   "kind": "static",
+   "img": "images/work-1c445o9-299384.jpg",
+   "video": ""
+  },
+  {
+   "brand": "Alibaba.com",
+   "kind": "static",
+   "img": "images/work-cagao5-262324.jpg",
+   "video": ""
+  },
+  {
    "brand": "SkyTech: Channel Partner of Alibaba",
    "kind": "static",
    "img": "images/work-1yms315-406440.jpg",
