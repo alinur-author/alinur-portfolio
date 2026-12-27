@@ -2,6 +2,12 @@
  "works": [
   {
    "brand": "Alibaba.com",
+   "kind": "video",
+   "img": "images/work-11e0-2812.jpg",
+   "video": "videos/1798372532173.mp4"
+  },
+  {
+   "brand": "Alibaba.com",
    "kind": "static",
    "img": "images/work-1c445o9-299384.jpg",
    "video": ""
