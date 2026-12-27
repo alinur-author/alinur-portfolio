@@ -1,6 +1,24 @@
 {
  "works": [
   {
+   "brand": "Auto Mania",
+   "kind": "static",
+   "img": "images/work-ffr8yu-550020.jpg",
+   "video": ""
+  },
+  {
+   "brand": "Auto Mania",
+   "kind": "static",
+   "img": "images/work-1279su3-310952.jpg",
+   "video": ""
+  },
+  {
+   "brand": "Marketorr",
+   "kind": "static",
+   "img": "images/work-wgogbv-196380.jpg",
+   "video": ""
+  },
+  {
    "brand": "Alibaba.com",
    "kind": "static",
    "img": "images/work-x8ax6a-327468.jpg",
