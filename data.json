@@ -1,6 +1,12 @@
 {
  "works": [
   {
+   "brand": "Auto Mania",
+   "kind": "static",
+   "img": "images/work-r35ymw-402000.jpg",
+   "video": ""
+  },
+  {
    "brand": "Alibaba.com",
    "kind": "carousel",
    "img": "images/work-1w1ssl4-270328.jpg",
