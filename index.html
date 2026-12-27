@@ -130,6 +130,26 @@ footer{padding:26px 0 34px;text-align:center;color:#999;font-size:13px}
  .nav-in a{white-space:nowrap}
  img,video{max-width:100%}
 }
+
+html,body{overflow-x:hidden;max-width:100%}
+.work-grid>*{min-width:0}
+.work{min-width:0;overflow:hidden}
+.thumb img{max-width:100%}
+@media(max-width:700px){
+ nav{left:10px;right:10px}
+ .nav-in{width:100%;max-width:100%;justify-content:space-between;gap:0;padding:5px;overflow:visible}
+ .nav-in a{font-size:10.5px;letter-spacing:0;padding:7px 8px;white-space:nowrap}
+ .type-tabs{flex-wrap:wrap;overflow:visible;gap:7px}
+ .type-tab{font-size:12px;padding:7px 11px}
+ .wg-static,.wg-carousel,.wg-video,.wg-design{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wg-reel,.wg-motion{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wg-social,.wg-web{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero h1{font-size:36px}
+ .orbit{width:300px;height:300px;max-width:88vw}
+ .pills{align-items:center}
+ .pill{max-width:100%;box-sizing:border-box}
+}
 </style>
 </head>
 <body>
