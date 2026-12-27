@@ -1,6 +1,12 @@
 {
  "works": [
   {
+   "brand": "Auto Mania",
+   "kind": "static",
+   "img": "images/work-lcv7yj-304320.jpg",
+   "video": ""
+  },
+  {
    "brand": "Go With RS",
    "kind": "video",
    "img": "images/work-rq4bs-4252.jpg",
