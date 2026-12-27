@@ -150,6 +150,10 @@ html,body{overflow-x:hidden;max-width:100%}
  .pills{align-items:center}
  .pill{max-width:100%;box-sizing:border-box}
 }
+
+.filter-bar{flex-direction:column;align-items:center;gap:12px}
+.brand-row{justify-content:center}
+.type-tabs{flex-wrap:wrap;justify-content:center;overflow:visible;max-width:960px}
 </style>
 </head>
 <body>
@@ -281,7 +285,7 @@ function workCard(w){
     const carBadge=(w.images&&w.images.length>1)?`<span style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;pointer-events:none">&#10697; ${w.images.length}</span>`:'';
     return `<article class="work reveal in" onclick="openWork(${works.indexOf(w)})" style="cursor:pointer"><div class="thumb ${ratio}" style="position:relative">${img}${carBadge}</div><div class="work-brand">${w.brand}</div></article>`;
 }
-function setTypeFilter(k){currentFilter=k;render();document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});}
+function setTypeFilter(k){currentFilter=k;render();document.querySelector('.filter-bar').scrollIntoView({behavior:'smooth',block:'start'});}
 function render(){
   renderBrands();
   const TYPES=[['static','Static Copywriting',8],['carousel','Carousel Copywriting',4],['reel','Reel & Motion Script Writing',4],['video','Video Script',4],['web','Web Copywriting',6],['social','Social Media Management',6],['design','Creative Design',8]];
