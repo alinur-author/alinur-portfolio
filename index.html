@@ -288,7 +288,7 @@ function workCard(w){
 function setTypeFilter(k){currentFilter=k;render();document.querySelector('.filter-bar').scrollIntoView({behavior:'smooth',block:'start'});}
 function render(){
   renderBrands();
-  const TYPES=[['static','Static Copywriting',12],['carousel','Carousel Copywriting',4],['reel','Reel & Motion Script Writing',8],['video','Video Script',8],['web','Web Copywriting',6],['social','Social Media Management',8],['design','Creative Design',8]];
+  const TYPES=[['static','Static Copywriting',20],['carousel','Carousel Copywriting',4],['reel','Reel & Motion Script Writing',8],['video','Video Script',8],['web','Web Copywriting',6],['social','Social Media Management',8],['design','Creative Design',8]];
   const present=TYPES.filter(([k])=>works.some(w=>w.kind===k||(k==='reel'&&w.kind==='motion')));
   document.getElementById('typeTabs').innerHTML=[['all','All Works'],...present.map(([k,l])=>[k,l])].map(([k,l])=>`<button class="type-tab ${currentFilter===k?'on':''}" onclick="setTypeFilter('${k}')">${l}</button>`).join('');
   const list=works.filter(w=>currentBrand==='all'||w.brand===currentBrand);
