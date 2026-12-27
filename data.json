@@ -2,6 +2,12 @@
  "works": [
   {
    "brand": "Go With RS",
+   "kind": "video",
+   "img": "images/work-rq4bs-4252.jpg",
+   "video": "videos/1798373316104.mp4"
+  },
+  {
+   "brand": "Go With RS",
    "kind": "reel",
    "img": "images/work-w73t-3292.jpg",
    "video": "videos/1798373247335.mp4"
