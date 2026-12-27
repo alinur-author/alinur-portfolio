@@ -1,6 +1,18 @@
 {
  "works": [
   {
+   "brand": "Go With RS",
+   "kind": "reel",
+   "img": "images/work-w73t-3292.jpg",
+   "video": "videos/1798373187156.mp4"
+  },
+  {
+   "brand": "SkyTech: Channel Partner of Alibaba",
+   "kind": "video",
+   "img": "images/work-11e0-2812.jpg",
+   "video": "videos/1798373127493.mp4"
+  },
+  {
    "brand": "SkyTech: Channel Partner of Alibaba",
    "kind": "video",
    "img": "images/work-11e0-2812.jpg",
