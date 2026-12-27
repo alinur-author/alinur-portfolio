@@ -1,6 +1,21 @@
 {
  "works": [
   {
+   "brand": "Alibaba.com",
+   "kind": "carousel",
+   "img": "images/work-1w1ssl4-270328.jpg",
+   "video": "",
+   "images": [
+    "images/carousel-1w1ssl4-270328.jpg",
+    "images/carousel-1v1zcb9-227828.jpg",
+    "images/carousel-1h81284-231916.jpg",
+    "images/carousel-1bvu3a4-209628.jpg",
+    "images/carousel-1a9fjl3-228048.jpg",
+    "images/carousel-m9tio4-243664.jpg",
+    "images/carousel-j5xf35-197064.jpg"
+   ]
+  },
+  {
    "brand": "Auto Mania",
    "kind": "static",
    "img": "images/work-1d78r4r-553476.jpg",
