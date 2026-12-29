@@ -370,5 +370,6 @@ function copyCaption(){navigator.clipboard.writeText(__popCaption).then(()=>{
 </script>
 <script>setTimeout(()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')),1200);</script>
 <script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');function done(){var el=document.getElementById('copyToast');el.textContent='Copied: '+t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done)}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}})});</script>
+<script>document.querySelectorAll('a[href="#home"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'});});});</script>
 </body>
 </html>
